@@ -5,13 +5,13 @@
 Summary:	AWS SDK for C++
 Summary(pl.UTF-8):	Biblioteki AWS SDK dla C++
 Name:		aws-sdk-cpp
-Version:	1.11.588
+Version:	1.11.808
 Release:	1
 License:	Apache v2.0
 Group:		Libraries
 #Source0Download: https://github.com/aws/aws-sdk-cpp/tags
 Source0:	https://github.com/aws/aws-sdk-cpp/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	1e273bf39a4716ef2bc1f8d7640a4603
+# Source0-md5:	ab447c5d4d51aa4b8bd15b7ecd515428
 URL:		https://github.com/aws/aws-sdk-cpp
 BuildRequires:	aws-c-auth-devel
 BuildRequires:	aws-c-cal-devel
@@ -79,17 +79,15 @@ Pliki nagłówkowe bibliotek AWS SDK C++.
 %setup -q
 
 %build
-install -d build
-cd build
-%cmake .. \
+%cmake -B build \
 	%{!?with_tests:-DAUTORUN_UNIT_TESTS=OFF} \
 	-DBUILD_DEPS=OFF \
 	%{!?with_tests:-DENABLE_TESTING=OFF}
 
-%{__make}
+%{__make} -C build
 
 %if %{with tests}
-%{__make} test
+%{__make} -C build test
 %endif
 
 %install
@@ -118,423 +116,440 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc CHANGELOG.md NOTICE.txt README.md
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-AWSMigrationHub.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-access-management.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-accessanalyzer.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-account.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-acm-pca.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-acm.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-amp.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-amplify.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-amplifybackend.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-amplifyuibuilder.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-apigateway.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-apigatewaymanagementapi.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-apigatewayv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appconfig.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appconfigdata.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appfabric.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appflow.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appintegrations.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-application-autoscaling.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-application-insights.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-application-signals.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-applicationcostprofiler.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appmesh.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-apprunner.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appstream.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-appsync.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-apptest.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-arc-zonal-shift.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-artifact.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-athena.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-auditmanager.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-autoscaling-plans.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-autoscaling.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-awstransfer.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-b2bi.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-backup-gateway.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-backup.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-backupsearch.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-batch.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bcm-data-exports.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bcm-pricing-calculator.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bedrock-agent-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bedrock-agent.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bedrock-data-automation-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bedrock-data-automation.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bedrock-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-bedrock.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-billing.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-billingconductor.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-braket.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-budgets.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ce.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-chatbot.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-chime-sdk-identity.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-chime-sdk-media-pipelines.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-chime-sdk-meetings.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-chime-sdk-messaging.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-chime-sdk-voice.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-chime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cleanrooms.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cleanroomsml.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloud9.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudcontrol.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-clouddirectory.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudformation.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudfront-keyvaluestore.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudfront.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudhsm.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudhsmv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudsearch.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudsearchdomain.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudtrail-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cloudtrail.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codeartifact.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codebuild.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codecatalyst.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codecommit.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codeconnections.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codedeploy.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codeguru-reviewer.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codeguru-security.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codeguruprofiler.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codepipeline.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codestar-connections.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-codestar-notifications.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cognito-identity.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cognito-idp.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cognito-sync.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-comprehend.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-comprehendmedical.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-compute-optimizer.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-config.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-connect-contact-lens.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-connect.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-connectcampaigns.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-connectcampaignsv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-connectcases.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-connectparticipant.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-controlcatalog.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-controltower.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-core.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cost-optimization-hub.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-cur.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-customer-profiles.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-databrew.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-dataexchange.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-datapipeline.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-datasync.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-datazone.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-dax.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-deadline.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-detective.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-devicefarm.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-devops-guru.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-directconnect.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-directory-service-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-discovery.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-dlm.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-dms.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-docdb-elastic.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-docdb.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-drs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ds.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-dsql.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-dynamodb.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-dynamodbstreams.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ebs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ec2-instance-connect.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ec2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ecr-public.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ecr.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ecs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-eks-auth.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-eks.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-elasticache.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-elasticbeanstalk.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-elasticfilesystem.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-elasticloadbalancing.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-elasticloadbalancingv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-elasticmapreduce.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-elastictranscoder.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-email.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-emr-containers.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-emr-serverless.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-entityresolution.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-es.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-eventbridge.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-events.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-evidently.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-evs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-finspace-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-finspace.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-firehose.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-fis.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-fms.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-forecast.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-forecastquery.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-frauddetector.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-freetier.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-fsx.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-gamelift.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-gameliftstreams.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-geo-maps.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-geo-places.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-geo-routes.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-glacier.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-globalaccelerator.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-glue.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-grafana.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-greengrass.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-greengrassv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-groundstation.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-guardduty.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-health.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-healthlake.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iam.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-identity-management.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-identitystore.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-imagebuilder.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-importexport.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-inspector-scan.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-inspector.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-inspector2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-internetmonitor.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-invoicing.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iot-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iot-jobs-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iot-managed-integrations.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iot.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iot1click-devices.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iot1click-projects.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotanalytics.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotdeviceadvisor.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotevents-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotevents.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotfleethub.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotfleetwise.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotsecuretunneling.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotsitewise.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotthingsgraph.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iottwinmaker.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-iotwireless.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ivs-realtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ivs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ivschat.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kafka.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kafkaconnect.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kendra-ranking.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kendra.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-keyspaces.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesis-video-archived-media.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesis-video-media.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesis-video-signaling.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesis-video-webrtc-storage.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesis.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesisanalytics.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesisanalyticsv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kinesisvideo.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-kms.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lakeformation.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lambda.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-launch-wizard.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lex-models.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lex.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lexv2-models.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lexv2-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-license-manager-linux-subscriptions.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-license-manager-user-subscriptions.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-license-manager.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lightsail.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-location.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-logs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lookoutequipment.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lookoutmetrics.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-lookoutvision.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-m2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-machinelearning.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-macie2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mailmanager.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-managedblockchain-query.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-managedblockchain.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-marketplace-agreement.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-marketplace-catalog.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-marketplace-deployment.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-marketplace-entitlement.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-marketplace-reporting.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-marketplacecommerceanalytics.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediaconnect.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediaconvert.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-medialive.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediapackage-vod.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediapackage.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediapackagev2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediastore-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediastore.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mediatailor.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-medical-imaging.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-memorydb.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-meteringmarketplace.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mgn.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-migration-hub-refactor-spaces.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-migrationhub-config.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-migrationhuborchestrator.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-migrationhubstrategy.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-monitoring.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mq.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mturk-requester.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-mwaa.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-neptune-graph.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-neptune.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-neptunedata.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-network-firewall.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-networkflowmonitor.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-networkmanager.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-networkmonitor.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-notifications.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-notificationscontacts.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-oam.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-observabilityadmin.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-omics.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-opensearch.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-opensearchserverless.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-opsworks.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-opsworkscm.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-organizations.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-osis.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-outposts.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-panorama.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-partnercentral-selling.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-payment-cryptography-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-payment-cryptography.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pca-connector-ad.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pca-connector-scep.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pcs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-personalize-events.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-personalize-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-personalize.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pi.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pinpoint-email.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pinpoint-sms-voice-v2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pinpoint.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pipes.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-polly.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-pricing.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-proton.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-qapps.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-qbusiness.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-qconnect.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-qldb-session.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-qldb.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-queues.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-quicksight.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ram.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-rbin.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-rds-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-rds.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-redshift-data.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-redshift-serverless.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-redshift.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-rekognition.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-repostspace.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-resiliencehub.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-resource-explorer-2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-resource-groups.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-resourcegroupstaggingapi.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-robomaker.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-rolesanywhere.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-route53-recovery-cluster.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-route53-recovery-control-config.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-route53-recovery-readiness.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-route53.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-route53domains.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-route53profiles.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-route53resolver.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-rum.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-s3-crt.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-s3-encryption.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-s3.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-s3control.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-s3outposts.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-s3tables.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sagemaker-a2i-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sagemaker-edge.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sagemaker-featurestore-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sagemaker-geospatial.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sagemaker-metrics.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sagemaker-runtime.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sagemaker.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-savingsplans.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-scheduler.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-schemas.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sdb.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-secretsmanager.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-security-ir.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-securityhub.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-securitylake.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-serverlessrepo.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-service-quotas.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-servicecatalog-appregistry.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-servicecatalog.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-servicediscovery.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sesv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-shield.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-signer.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-simspaceweaver.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sms-voice.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sms.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-snow-device-management.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-snowball.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sns.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-socialmessaging.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sqs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ssm-contacts.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ssm-guiconnect.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ssm-incidents.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ssm-quicksetup.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ssm-sap.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-ssm.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sso-admin.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sso-oidc.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sso.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-states.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-storagegateway.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-sts.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-supplychain.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-support-app.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-support.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-swf.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-synthetics.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-taxsettings.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-text-to-speech.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-textract.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-timestream-influxdb.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-timestream-query.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-timestream-write.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-tnb.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-transcribe.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-transcribestreaming.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-transfer.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-translate.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-trustedadvisor.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-verifiedpermissions.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-voice-id.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-vpc-lattice.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-waf-regional.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-waf.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-wafv2.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-wellarchitected.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-wisdom.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-workdocs.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-worklink.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-workmail.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-workmailmessageflow.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-workspaces-thin-client.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-workspaces-web.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-workspaces.so
-%attr(755,root,root) %{_libdir}/libaws-cpp-sdk-xray.so
+%{_libdir}/libaws-cpp-sdk-AWSMigrationHub.so
+%{_libdir}/libaws-cpp-sdk-access-management.so
+%{_libdir}/libaws-cpp-sdk-accessanalyzer.so
+%{_libdir}/libaws-cpp-sdk-account.so
+%{_libdir}/libaws-cpp-sdk-acm.so
+%{_libdir}/libaws-cpp-sdk-acm-pca.so
+%{_libdir}/libaws-cpp-sdk-aiops.so
+%{_libdir}/libaws-cpp-sdk-amp.so
+%{_libdir}/libaws-cpp-sdk-amplify.so
+%{_libdir}/libaws-cpp-sdk-amplifybackend.so
+%{_libdir}/libaws-cpp-sdk-amplifyuibuilder.so
+%{_libdir}/libaws-cpp-sdk-apigateway.so
+%{_libdir}/libaws-cpp-sdk-apigatewaymanagementapi.so
+%{_libdir}/libaws-cpp-sdk-apigatewayv2.so
+%{_libdir}/libaws-cpp-sdk-appconfig.so
+%{_libdir}/libaws-cpp-sdk-appconfigdata.so
+%{_libdir}/libaws-cpp-sdk-appfabric.so
+%{_libdir}/libaws-cpp-sdk-appflow.so
+%{_libdir}/libaws-cpp-sdk-appintegrations.so
+%{_libdir}/libaws-cpp-sdk-application-autoscaling.so
+%{_libdir}/libaws-cpp-sdk-application-insights.so
+%{_libdir}/libaws-cpp-sdk-application-signals.so
+%{_libdir}/libaws-cpp-sdk-applicationcostprofiler.so
+%{_libdir}/libaws-cpp-sdk-appmesh.so
+%{_libdir}/libaws-cpp-sdk-apprunner.so
+%{_libdir}/libaws-cpp-sdk-appstream.so
+%{_libdir}/libaws-cpp-sdk-appsync.so
+%{_libdir}/libaws-cpp-sdk-arc-region-switch.so
+%{_libdir}/libaws-cpp-sdk-arc-zonal-shift.so
+%{_libdir}/libaws-cpp-sdk-artifact.so
+%{_libdir}/libaws-cpp-sdk-athena.so
+%{_libdir}/libaws-cpp-sdk-auditmanager.so
+%{_libdir}/libaws-cpp-sdk-autoscaling-plans.so
+%{_libdir}/libaws-cpp-sdk-autoscaling.so
+%{_libdir}/libaws-cpp-sdk-awstransfer.so
+%{_libdir}/libaws-cpp-sdk-b2bi.so
+%{_libdir}/libaws-cpp-sdk-backup-gateway.so
+%{_libdir}/libaws-cpp-sdk-backup.so
+%{_libdir}/libaws-cpp-sdk-backupsearch.so
+%{_libdir}/libaws-cpp-sdk-batch.so
+%{_libdir}/libaws-cpp-sdk-bcm-dashboards.so
+%{_libdir}/libaws-cpp-sdk-bcm-data-exports.so
+%{_libdir}/libaws-cpp-sdk-bcm-pricing-calculator.so
+%{_libdir}/libaws-cpp-sdk-bcm-recommended-actions.so
+%{_libdir}/libaws-cpp-sdk-bedrock-agent.so
+%{_libdir}/libaws-cpp-sdk-bedrock-agent-runtime.so
+%{_libdir}/libaws-cpp-sdk-bedrock-agentcore.so
+%{_libdir}/libaws-cpp-sdk-bedrock-agentcore-control.so
+%{_libdir}/libaws-cpp-sdk-bedrock-data-automation-runtime.so
+%{_libdir}/libaws-cpp-sdk-bedrock-data-automation.so
+%{_libdir}/libaws-cpp-sdk-bedrock-runtime.so
+%{_libdir}/libaws-cpp-sdk-bedrock.so
+%{_libdir}/libaws-cpp-sdk-billing.so
+%{_libdir}/libaws-cpp-sdk-billingconductor.so
+%{_libdir}/libaws-cpp-sdk-braket.so
+%{_libdir}/libaws-cpp-sdk-budgets.so
+%{_libdir}/libaws-cpp-sdk-ce.so
+%{_libdir}/libaws-cpp-sdk-chatbot.so
+%{_libdir}/libaws-cpp-sdk-chime-sdk-identity.so
+%{_libdir}/libaws-cpp-sdk-chime-sdk-media-pipelines.so
+%{_libdir}/libaws-cpp-sdk-chime-sdk-meetings.so
+%{_libdir}/libaws-cpp-sdk-chime-sdk-messaging.so
+%{_libdir}/libaws-cpp-sdk-chime-sdk-voice.so
+%{_libdir}/libaws-cpp-sdk-chime.so
+%{_libdir}/libaws-cpp-sdk-cleanrooms.so
+%{_libdir}/libaws-cpp-sdk-cleanroomsml.so
+%{_libdir}/libaws-cpp-sdk-cloud9.so
+%{_libdir}/libaws-cpp-sdk-cloudcontrol.so
+%{_libdir}/libaws-cpp-sdk-clouddirectory.so
+%{_libdir}/libaws-cpp-sdk-cloudformation.so
+%{_libdir}/libaws-cpp-sdk-cloudfront-keyvaluestore.so
+%{_libdir}/libaws-cpp-sdk-cloudfront.so
+%{_libdir}/libaws-cpp-sdk-cloudhsm.so
+%{_libdir}/libaws-cpp-sdk-cloudhsmv2.so
+%{_libdir}/libaws-cpp-sdk-cloudsearch.so
+%{_libdir}/libaws-cpp-sdk-cloudsearchdomain.so
+%{_libdir}/libaws-cpp-sdk-cloudtrail-data.so
+%{_libdir}/libaws-cpp-sdk-cloudtrail.so
+%{_libdir}/libaws-cpp-sdk-codeartifact.so
+%{_libdir}/libaws-cpp-sdk-codebuild.so
+%{_libdir}/libaws-cpp-sdk-codecatalyst.so
+%{_libdir}/libaws-cpp-sdk-codecommit.so
+%{_libdir}/libaws-cpp-sdk-codeconnections.so
+%{_libdir}/libaws-cpp-sdk-codedeploy.so
+%{_libdir}/libaws-cpp-sdk-codeguru-reviewer.so
+%{_libdir}/libaws-cpp-sdk-codeguru-security.so
+%{_libdir}/libaws-cpp-sdk-codeguruprofiler.so
+%{_libdir}/libaws-cpp-sdk-codepipeline.so
+%{_libdir}/libaws-cpp-sdk-codestar-connections.so
+%{_libdir}/libaws-cpp-sdk-codestar-notifications.so
+%{_libdir}/libaws-cpp-sdk-cognito-identity.so
+%{_libdir}/libaws-cpp-sdk-cognito-idp.so
+%{_libdir}/libaws-cpp-sdk-cognito-sync.so
+%{_libdir}/libaws-cpp-sdk-comprehend.so
+%{_libdir}/libaws-cpp-sdk-comprehendmedical.so
+%{_libdir}/libaws-cpp-sdk-compute-optimizer.so
+%{_libdir}/libaws-cpp-sdk-compute-optimizer-automation.so
+%{_libdir}/libaws-cpp-sdk-config.so
+%{_libdir}/libaws-cpp-sdk-connect.so
+%{_libdir}/libaws-cpp-sdk-connect-contact-lens.so
+%{_libdir}/libaws-cpp-sdk-connectcampaigns.so
+%{_libdir}/libaws-cpp-sdk-connectcampaignsv2.so
+%{_libdir}/libaws-cpp-sdk-connectcases.so
+%{_libdir}/libaws-cpp-sdk-connecthealth.so
+%{_libdir}/libaws-cpp-sdk-connectparticipant.so
+%{_libdir}/libaws-cpp-sdk-controlcatalog.so
+%{_libdir}/libaws-cpp-sdk-controltower.so
+%{_libdir}/libaws-cpp-sdk-core.so
+%{_libdir}/libaws-cpp-sdk-cost-optimization-hub.so
+%{_libdir}/libaws-cpp-sdk-cur.so
+%{_libdir}/libaws-cpp-sdk-customer-profiles.so
+%{_libdir}/libaws-cpp-sdk-databrew.so
+%{_libdir}/libaws-cpp-sdk-dataexchange.so
+%{_libdir}/libaws-cpp-sdk-datapipeline.so
+%{_libdir}/libaws-cpp-sdk-datasync.so
+%{_libdir}/libaws-cpp-sdk-datazone.so
+%{_libdir}/libaws-cpp-sdk-dax.so
+%{_libdir}/libaws-cpp-sdk-deadline.so
+%{_libdir}/libaws-cpp-sdk-detective.so
+%{_libdir}/libaws-cpp-sdk-devicefarm.so
+%{_libdir}/libaws-cpp-sdk-devops-agent.so
+%{_libdir}/libaws-cpp-sdk-devops-guru.so
+%{_libdir}/libaws-cpp-sdk-directconnect.so
+%{_libdir}/libaws-cpp-sdk-directory-service-data.so
+%{_libdir}/libaws-cpp-sdk-discovery.so
+%{_libdir}/libaws-cpp-sdk-dlm.so
+%{_libdir}/libaws-cpp-sdk-dms.so
+%{_libdir}/libaws-cpp-sdk-docdb.so
+%{_libdir}/libaws-cpp-sdk-docdb-elastic.so
+%{_libdir}/libaws-cpp-sdk-drs.so
+%{_libdir}/libaws-cpp-sdk-ds.so
+%{_libdir}/libaws-cpp-sdk-dsql.so
+%{_libdir}/libaws-cpp-sdk-dynamodb.so
+%{_libdir}/libaws-cpp-sdk-dynamodbstreams.so
+%{_libdir}/libaws-cpp-sdk-ebs.so
+%{_libdir}/libaws-cpp-sdk-ec2.so
+%{_libdir}/libaws-cpp-sdk-ec2-instance-connect.so
+%{_libdir}/libaws-cpp-sdk-ecr.so
+%{_libdir}/libaws-cpp-sdk-ecr-public.so
+%{_libdir}/libaws-cpp-sdk-ecs.so
+%{_libdir}/libaws-cpp-sdk-eks.so
+%{_libdir}/libaws-cpp-sdk-eks-auth.so
+%{_libdir}/libaws-cpp-sdk-elasticache.so
+%{_libdir}/libaws-cpp-sdk-elasticbeanstalk.so
+%{_libdir}/libaws-cpp-sdk-elasticfilesystem.so
+%{_libdir}/libaws-cpp-sdk-elasticloadbalancing.so
+%{_libdir}/libaws-cpp-sdk-elasticloadbalancingv2.so
+%{_libdir}/libaws-cpp-sdk-elasticmapreduce.so
+%{_libdir}/libaws-cpp-sdk-elementalinference.so
+%{_libdir}/libaws-cpp-sdk-email.so
+%{_libdir}/libaws-cpp-sdk-emr-containers.so
+%{_libdir}/libaws-cpp-sdk-emr-serverless.so
+%{_libdir}/libaws-cpp-sdk-entityresolution.so
+%{_libdir}/libaws-cpp-sdk-es.so
+%{_libdir}/libaws-cpp-sdk-eventbridge.so
+%{_libdir}/libaws-cpp-sdk-events.so
+%{_libdir}/libaws-cpp-sdk-evs.so
+%{_libdir}/libaws-cpp-sdk-finspace.so
+%{_libdir}/libaws-cpp-sdk-finspace-data.so
+%{_libdir}/libaws-cpp-sdk-firehose.so
+%{_libdir}/libaws-cpp-sdk-fis.so
+%{_libdir}/libaws-cpp-sdk-fms.so
+%{_libdir}/libaws-cpp-sdk-forecast.so
+%{_libdir}/libaws-cpp-sdk-forecastquery.so
+%{_libdir}/libaws-cpp-sdk-frauddetector.so
+%{_libdir}/libaws-cpp-sdk-freetier.so
+%{_libdir}/libaws-cpp-sdk-fsx.so
+%{_libdir}/libaws-cpp-sdk-gamelift.so
+%{_libdir}/libaws-cpp-sdk-gameliftstreams.so
+%{_libdir}/libaws-cpp-sdk-geo-maps.so
+%{_libdir}/libaws-cpp-sdk-geo-places.so
+%{_libdir}/libaws-cpp-sdk-geo-routes.so
+%{_libdir}/libaws-cpp-sdk-glacier.so
+%{_libdir}/libaws-cpp-sdk-globalaccelerator.so
+%{_libdir}/libaws-cpp-sdk-glue.so
+%{_libdir}/libaws-cpp-sdk-grafana.so
+%{_libdir}/libaws-cpp-sdk-greengrass.so
+%{_libdir}/libaws-cpp-sdk-greengrassv2.so
+%{_libdir}/libaws-cpp-sdk-groundstation.so
+%{_libdir}/libaws-cpp-sdk-guardduty.so
+%{_libdir}/libaws-cpp-sdk-health.so
+%{_libdir}/libaws-cpp-sdk-healthlake.so
+%{_libdir}/libaws-cpp-sdk-iam.so
+%{_libdir}/libaws-cpp-sdk-identity-management.so
+%{_libdir}/libaws-cpp-sdk-identitystore.so
+%{_libdir}/libaws-cpp-sdk-imagebuilder.so
+%{_libdir}/libaws-cpp-sdk-importexport.so
+%{_libdir}/libaws-cpp-sdk-inspector.so
+%{_libdir}/libaws-cpp-sdk-inspector-scan.so
+%{_libdir}/libaws-cpp-sdk-inspector2.so
+%{_libdir}/libaws-cpp-sdk-interconnect.so
+%{_libdir}/libaws-cpp-sdk-internetmonitor.so
+%{_libdir}/libaws-cpp-sdk-invoicing.so
+%{_libdir}/libaws-cpp-sdk-iot.so
+%{_libdir}/libaws-cpp-sdk-iot-data.so
+%{_libdir}/libaws-cpp-sdk-iot-jobs-data.so
+%{_libdir}/libaws-cpp-sdk-iot-managed-integrations.so
+%{_libdir}/libaws-cpp-sdk-iotdeviceadvisor.so
+%{_libdir}/libaws-cpp-sdk-iotevents-data.so
+%{_libdir}/libaws-cpp-sdk-iotevents.so
+%{_libdir}/libaws-cpp-sdk-iotfleetwise.so
+%{_libdir}/libaws-cpp-sdk-iotsecuretunneling.so
+%{_libdir}/libaws-cpp-sdk-iotsitewise.so
+%{_libdir}/libaws-cpp-sdk-iotthingsgraph.so
+%{_libdir}/libaws-cpp-sdk-iottwinmaker.so
+%{_libdir}/libaws-cpp-sdk-iotwireless.so
+%{_libdir}/libaws-cpp-sdk-ivs.so
+%{_libdir}/libaws-cpp-sdk-ivs-realtime.so
+%{_libdir}/libaws-cpp-sdk-ivschat.so
+%{_libdir}/libaws-cpp-sdk-kafka.so
+%{_libdir}/libaws-cpp-sdk-kafkaconnect.so
+%{_libdir}/libaws-cpp-sdk-kendra.so
+%{_libdir}/libaws-cpp-sdk-kendra-ranking.so
+%{_libdir}/libaws-cpp-sdk-keyspaces.so
+%{_libdir}/libaws-cpp-sdk-keyspacesstreams.so
+%{_libdir}/libaws-cpp-sdk-kinesis.so
+%{_libdir}/libaws-cpp-sdk-kinesis-video-archived-media.so
+%{_libdir}/libaws-cpp-sdk-kinesis-video-media.so
+%{_libdir}/libaws-cpp-sdk-kinesis-video-signaling.so
+%{_libdir}/libaws-cpp-sdk-kinesis-video-webrtc-storage.so
+%{_libdir}/libaws-cpp-sdk-kinesisanalytics.so
+%{_libdir}/libaws-cpp-sdk-kinesisanalyticsv2.so
+%{_libdir}/libaws-cpp-sdk-kinesisvideo.so
+%{_libdir}/libaws-cpp-sdk-kms.so
+%{_libdir}/libaws-cpp-sdk-lakeformation.so
+%{_libdir}/libaws-cpp-sdk-lambda.so
+%{_libdir}/libaws-cpp-sdk-launch-wizard.so
+%{_libdir}/libaws-cpp-sdk-lex.so
+%{_libdir}/libaws-cpp-sdk-lex-models.so
+%{_libdir}/libaws-cpp-sdk-lexv2-models.so
+%{_libdir}/libaws-cpp-sdk-lexv2-runtime.so
+%{_libdir}/libaws-cpp-sdk-license-manager.so
+%{_libdir}/libaws-cpp-sdk-license-manager-linux-subscriptions.so
+%{_libdir}/libaws-cpp-sdk-license-manager-user-subscriptions.so
+%{_libdir}/libaws-cpp-sdk-lightsail.so
+%{_libdir}/libaws-cpp-sdk-location.so
+%{_libdir}/libaws-cpp-sdk-logs.so
+%{_libdir}/libaws-cpp-sdk-lookoutequipment.so
+%{_libdir}/libaws-cpp-sdk-m2.so
+%{_libdir}/libaws-cpp-sdk-machinelearning.so
+%{_libdir}/libaws-cpp-sdk-macie2.so
+%{_libdir}/libaws-cpp-sdk-mailmanager.so
+%{_libdir}/libaws-cpp-sdk-managedblockchain.so
+%{_libdir}/libaws-cpp-sdk-managedblockchain-query.so
+%{_libdir}/libaws-cpp-sdk-marketplace-agreement.so
+%{_libdir}/libaws-cpp-sdk-marketplace-catalog.so
+%{_libdir}/libaws-cpp-sdk-marketplace-deployment.so
+%{_libdir}/libaws-cpp-sdk-marketplace-discovery.so
+%{_libdir}/libaws-cpp-sdk-marketplace-entitlement.so
+%{_libdir}/libaws-cpp-sdk-marketplace-reporting.so
+%{_libdir}/libaws-cpp-sdk-marketplacecommerceanalytics.so
+%{_libdir}/libaws-cpp-sdk-mediaconnect.so
+%{_libdir}/libaws-cpp-sdk-mediaconvert.so
+%{_libdir}/libaws-cpp-sdk-medialive.so
+%{_libdir}/libaws-cpp-sdk-mediapackage.so
+%{_libdir}/libaws-cpp-sdk-mediapackage-vod.so
+%{_libdir}/libaws-cpp-sdk-mediapackagev2.so
+%{_libdir}/libaws-cpp-sdk-mediastore.so
+%{_libdir}/libaws-cpp-sdk-mediastore-data.so
+%{_libdir}/libaws-cpp-sdk-mediatailor.so
+%{_libdir}/libaws-cpp-sdk-medical-imaging.so
+%{_libdir}/libaws-cpp-sdk-memorydb.so
+%{_libdir}/libaws-cpp-sdk-meteringmarketplace.so
+%{_libdir}/libaws-cpp-sdk-mgn.so
+%{_libdir}/libaws-cpp-sdk-migration-hub-refactor-spaces.so
+%{_libdir}/libaws-cpp-sdk-migrationhub-config.so
+%{_libdir}/libaws-cpp-sdk-migrationhuborchestrator.so
+%{_libdir}/libaws-cpp-sdk-migrationhubstrategy.so
+%{_libdir}/libaws-cpp-sdk-monitoring.so
+%{_libdir}/libaws-cpp-sdk-mpa.so
+%{_libdir}/libaws-cpp-sdk-mq.so
+%{_libdir}/libaws-cpp-sdk-mturk-requester.so
+%{_libdir}/libaws-cpp-sdk-mwaa.so
+%{_libdir}/libaws-cpp-sdk-mwaa-serverless.so
+%{_libdir}/libaws-cpp-sdk-neptune.so
+%{_libdir}/libaws-cpp-sdk-neptune-graph.so
+%{_libdir}/libaws-cpp-sdk-neptunedata.so
+%{_libdir}/libaws-cpp-sdk-network-firewall.so
+%{_libdir}/libaws-cpp-sdk-networkflowmonitor.so
+%{_libdir}/libaws-cpp-sdk-networkmanager.so
+%{_libdir}/libaws-cpp-sdk-networkmonitor.so
+%{_libdir}/libaws-cpp-sdk-notifications.so
+%{_libdir}/libaws-cpp-sdk-notificationscontacts.so
+%{_libdir}/libaws-cpp-sdk-nova-act.so
+%{_libdir}/libaws-cpp-sdk-oam.so
+%{_libdir}/libaws-cpp-sdk-observabilityadmin.so
+%{_libdir}/libaws-cpp-sdk-odb.so
+%{_libdir}/libaws-cpp-sdk-omics.so
+%{_libdir}/libaws-cpp-sdk-opensearch.so
+%{_libdir}/libaws-cpp-sdk-opensearchserverless.so
+%{_libdir}/libaws-cpp-sdk-organizations.so
+%{_libdir}/libaws-cpp-sdk-osis.so
+%{_libdir}/libaws-cpp-sdk-outposts.so
+%{_libdir}/libaws-cpp-sdk-panorama.so
+%{_libdir}/libaws-cpp-sdk-partnercentral-account.so
+%{_libdir}/libaws-cpp-sdk-partnercentral-benefits.so
+%{_libdir}/libaws-cpp-sdk-partnercentral-channel.so
+%{_libdir}/libaws-cpp-sdk-partnercentral-selling.so
+%{_libdir}/libaws-cpp-sdk-payment-cryptography.so
+%{_libdir}/libaws-cpp-sdk-payment-cryptography-data.so
+%{_libdir}/libaws-cpp-sdk-pca-connector-ad.so
+%{_libdir}/libaws-cpp-sdk-pca-connector-scep.so
+%{_libdir}/libaws-cpp-sdk-pcs.so
+%{_libdir}/libaws-cpp-sdk-personalize.so
+%{_libdir}/libaws-cpp-sdk-personalize-events.so
+%{_libdir}/libaws-cpp-sdk-personalize-runtime.so
+%{_libdir}/libaws-cpp-sdk-pi.so
+%{_libdir}/libaws-cpp-sdk-pinpoint.so
+%{_libdir}/libaws-cpp-sdk-pinpoint-email.so
+%{_libdir}/libaws-cpp-sdk-pinpoint-sms-voice-v2.so
+%{_libdir}/libaws-cpp-sdk-pipes.so
+%{_libdir}/libaws-cpp-sdk-polly.so
+%{_libdir}/libaws-cpp-sdk-pricing.so
+%{_libdir}/libaws-cpp-sdk-proton.so
+%{_libdir}/libaws-cpp-sdk-qapps.so
+%{_libdir}/libaws-cpp-sdk-qbusiness.so
+%{_libdir}/libaws-cpp-sdk-qconnect.so
+%{_libdir}/libaws-cpp-sdk-queues.so
+%{_libdir}/libaws-cpp-sdk-quicksight.so
+%{_libdir}/libaws-cpp-sdk-ram.so
+%{_libdir}/libaws-cpp-sdk-rbin.so
+%{_libdir}/libaws-cpp-sdk-rds-data.so
+%{_libdir}/libaws-cpp-sdk-rds.so
+%{_libdir}/libaws-cpp-sdk-redshift.so
+%{_libdir}/libaws-cpp-sdk-redshift-data.so
+%{_libdir}/libaws-cpp-sdk-redshift-serverless.so
+%{_libdir}/libaws-cpp-sdk-rekognition.so
+%{_libdir}/libaws-cpp-sdk-repostspace.so
+%{_libdir}/libaws-cpp-sdk-resiliencehub.so
+%{_libdir}/libaws-cpp-sdk-resource-explorer-2.so
+%{_libdir}/libaws-cpp-sdk-resource-groups.so
+%{_libdir}/libaws-cpp-sdk-resourcegroupstaggingapi.so
+%{_libdir}/libaws-cpp-sdk-rolesanywhere.so
+%{_libdir}/libaws-cpp-sdk-route53.so
+%{_libdir}/libaws-cpp-sdk-route53-recovery-cluster.so
+%{_libdir}/libaws-cpp-sdk-route53-recovery-control-config.so
+%{_libdir}/libaws-cpp-sdk-route53-recovery-readiness.so
+%{_libdir}/libaws-cpp-sdk-route53domains.so
+%{_libdir}/libaws-cpp-sdk-route53globalresolver.so
+%{_libdir}/libaws-cpp-sdk-route53profiles.so
+%{_libdir}/libaws-cpp-sdk-route53resolver.so
+%{_libdir}/libaws-cpp-sdk-rtbfabric.so
+%{_libdir}/libaws-cpp-sdk-rum.so
+%{_libdir}/libaws-cpp-sdk-s3.so
+%{_libdir}/libaws-cpp-sdk-s3-crt.so
+%{_libdir}/libaws-cpp-sdk-s3-encryption.so
+%{_libdir}/libaws-cpp-sdk-s3control.so
+%{_libdir}/libaws-cpp-sdk-s3files.so
+%{_libdir}/libaws-cpp-sdk-s3outposts.so
+%{_libdir}/libaws-cpp-sdk-s3tables.so
+%{_libdir}/libaws-cpp-sdk-s3vectors.so
+%{_libdir}/libaws-cpp-sdk-sagemaker.so
+%{_libdir}/libaws-cpp-sdk-sagemaker-a2i-runtime.so
+%{_libdir}/libaws-cpp-sdk-sagemaker-edge.so
+%{_libdir}/libaws-cpp-sdk-sagemaker-featurestore-runtime.so
+%{_libdir}/libaws-cpp-sdk-sagemaker-geospatial.so
+%{_libdir}/libaws-cpp-sdk-sagemaker-metrics.so
+%{_libdir}/libaws-cpp-sdk-sagemaker-runtime.so
+%{_libdir}/libaws-cpp-sdk-sagemaker-runtime-http2.so
+%{_libdir}/libaws-cpp-sdk-savingsplans.so
+%{_libdir}/libaws-cpp-sdk-scheduler.so
+%{_libdir}/libaws-cpp-sdk-schemas.so
+%{_libdir}/libaws-cpp-sdk-sdb.so
+%{_libdir}/libaws-cpp-sdk-secretsmanager.so
+%{_libdir}/libaws-cpp-sdk-security-ir.so
+%{_libdir}/libaws-cpp-sdk-securityagent.so
+%{_libdir}/libaws-cpp-sdk-securityhub.so
+%{_libdir}/libaws-cpp-sdk-securitylake.so
+%{_libdir}/libaws-cpp-sdk-serverlessrepo.so
+%{_libdir}/libaws-cpp-sdk-service-quotas.so
+%{_libdir}/libaws-cpp-sdk-servicecatalog-appregistry.so
+%{_libdir}/libaws-cpp-sdk-servicecatalog.so
+%{_libdir}/libaws-cpp-sdk-servicediscovery.so
+%{_libdir}/libaws-cpp-sdk-sesv2.so
+%{_libdir}/libaws-cpp-sdk-shield.so
+%{_libdir}/libaws-cpp-sdk-signer.so
+%{_libdir}/libaws-cpp-sdk-signer-data.so
+%{_libdir}/libaws-cpp-sdk-signin.so
+%{_libdir}/libaws-cpp-sdk-simpledbv2.so
+%{_libdir}/libaws-cpp-sdk-simspaceweaver.so
+%{_libdir}/libaws-cpp-sdk-sms-voice.so
+%{_libdir}/libaws-cpp-sdk-snow-device-management.so
+%{_libdir}/libaws-cpp-sdk-snowball.so
+%{_libdir}/libaws-cpp-sdk-sns.so
+%{_libdir}/libaws-cpp-sdk-socialmessaging.so
+%{_libdir}/libaws-cpp-sdk-sqs.so
+%{_libdir}/libaws-cpp-sdk-ssm.so
+%{_libdir}/libaws-cpp-sdk-ssm-contacts.so
+%{_libdir}/libaws-cpp-sdk-ssm-guiconnect.so
+%{_libdir}/libaws-cpp-sdk-ssm-incidents.so
+%{_libdir}/libaws-cpp-sdk-ssm-quicksetup.so
+%{_libdir}/libaws-cpp-sdk-ssm-sap.so
+%{_libdir}/libaws-cpp-sdk-sso-admin.so
+%{_libdir}/libaws-cpp-sdk-sso-oidc.so
+%{_libdir}/libaws-cpp-sdk-sso.so
+%{_libdir}/libaws-cpp-sdk-states.so
+%{_libdir}/libaws-cpp-sdk-storagegateway.so
+%{_libdir}/libaws-cpp-sdk-sts.so
+%{_libdir}/libaws-cpp-sdk-supplychain.so
+%{_libdir}/libaws-cpp-sdk-support.so
+%{_libdir}/libaws-cpp-sdk-support-app.so
+%{_libdir}/libaws-cpp-sdk-sustainability.so
+%{_libdir}/libaws-cpp-sdk-swf.so
+%{_libdir}/libaws-cpp-sdk-synthetics.so
+%{_libdir}/libaws-cpp-sdk-taxsettings.so
+%{_libdir}/libaws-cpp-sdk-text-to-speech.so
+%{_libdir}/libaws-cpp-sdk-textract.so
+%{_libdir}/libaws-cpp-sdk-timestream-influxdb.so
+%{_libdir}/libaws-cpp-sdk-timestream-query.so
+%{_libdir}/libaws-cpp-sdk-timestream-write.so
+%{_libdir}/libaws-cpp-sdk-tnb.so
+%{_libdir}/libaws-cpp-sdk-transcribe.so
+%{_libdir}/libaws-cpp-sdk-transcribestreaming.so
+%{_libdir}/libaws-cpp-sdk-transfer.so
+%{_libdir}/libaws-cpp-sdk-translate.so
+%{_libdir}/libaws-cpp-sdk-trustedadvisor.so
+%{_libdir}/libaws-cpp-sdk-uxc.so
+%{_libdir}/libaws-cpp-sdk-verifiedpermissions.so
+%{_libdir}/libaws-cpp-sdk-voice-id.so
+%{_libdir}/libaws-cpp-sdk-vpc-lattice.so
+%{_libdir}/libaws-cpp-sdk-waf.so
+%{_libdir}/libaws-cpp-sdk-waf-regional.so
+%{_libdir}/libaws-cpp-sdk-wafv2.so
+%{_libdir}/libaws-cpp-sdk-wellarchitected.so
+%{_libdir}/libaws-cpp-sdk-wickr.so
+%{_libdir}/libaws-cpp-sdk-wisdom.so
+%{_libdir}/libaws-cpp-sdk-workdocs.so
+%{_libdir}/libaws-cpp-sdk-workmail.so
+%{_libdir}/libaws-cpp-sdk-workmailmessageflow.so
+%{_libdir}/libaws-cpp-sdk-workspaces.so
+%{_libdir}/libaws-cpp-sdk-workspaces-instances.so
+%{_libdir}/libaws-cpp-sdk-workspaces-thin-client.so
+%{_libdir}/libaws-cpp-sdk-workspaces-web.so
+%{_libdir}/libaws-cpp-sdk-xray.so
 
 %files devel
 %defattr(644,root,root,755)
@@ -544,6 +559,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/account
 %{_includedir}/aws/acm-pca
 %{_includedir}/aws/acm
+%{_includedir}/aws/aiops
 %{_includedir}/aws/amp
 %{_includedir}/aws/amplify
 %{_includedir}/aws/amplifybackend
@@ -564,7 +580,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/apprunner
 %{_includedir}/aws/appstream
 %{_includedir}/aws/appsync
-%{_includedir}/aws/apptest
+%{_includedir}/aws/arc-region-switch
 %{_includedir}/aws/arc-zonal-shift
 %{_includedir}/aws/artifact
 %{_includedir}/aws/athena
@@ -577,26 +593,30 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/backup
 %{_includedir}/aws/backupsearch
 %{_includedir}/aws/batch
+%{_includedir}/aws/bcm-dashboards
 %{_includedir}/aws/bcm-data-exports
 %{_includedir}/aws/bcm-pricing-calculator
-%{_includedir}/aws/bedrock-agent-runtime
-%{_includedir}/aws/bedrock-agent
-%{_includedir}/aws/bedrock-data-automation-runtime
-%{_includedir}/aws/bedrock-data-automation
-%{_includedir}/aws/bedrock-runtime
+%{_includedir}/aws/bcm-recommended-actions
 %{_includedir}/aws/bedrock
+%{_includedir}/aws/bedrock-agent
+%{_includedir}/aws/bedrock-agent-runtime
+%{_includedir}/aws/bedrock-agentcore
+%{_includedir}/aws/bedrock-agentcore-control
+%{_includedir}/aws/bedrock-data-automation
+%{_includedir}/aws/bedrock-data-automation-runtime
+%{_includedir}/aws/bedrock-runtime
 %{_includedir}/aws/billing
 %{_includedir}/aws/billingconductor
 %{_includedir}/aws/braket
 %{_includedir}/aws/budgets
 %{_includedir}/aws/ce
 %{_includedir}/aws/chatbot
+%{_includedir}/aws/chime
 %{_includedir}/aws/chime-sdk-identity
 %{_includedir}/aws/chime-sdk-media-pipelines
 %{_includedir}/aws/chime-sdk-meetings
 %{_includedir}/aws/chime-sdk-messaging
 %{_includedir}/aws/chime-sdk-voice
-%{_includedir}/aws/chime
 %{_includedir}/aws/cleanrooms
 %{_includedir}/aws/cleanroomsml
 %{_includedir}/aws/cloud9
@@ -629,12 +649,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/comprehend
 %{_includedir}/aws/comprehendmedical
 %{_includedir}/aws/compute-optimizer
+%{_includedir}/aws/compute-optimizer-automation
 %{_includedir}/aws/config
-%{_includedir}/aws/connect-contact-lens
 %{_includedir}/aws/connect
+%{_includedir}/aws/connect-contact-lens
 %{_includedir}/aws/connectcampaigns
 %{_includedir}/aws/connectcampaignsv2
 %{_includedir}/aws/connectcases
+%{_includedir}/aws/connecthealth
 %{_includedir}/aws/connectparticipant
 %{_includedir}/aws/controlcatalog
 %{_includedir}/aws/controltower
@@ -651,6 +673,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/deadline
 %{_includedir}/aws/detective
 %{_includedir}/aws/devicefarm
+%{_includedir}/aws/devops-agent
 %{_includedir}/aws/devops-guru
 %{_includedir}/aws/directconnect
 %{_includedir}/aws/directory-service-data
@@ -665,20 +688,20 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/dynamodb
 %{_includedir}/aws/dynamodbstreams
 %{_includedir}/aws/ebs
-%{_includedir}/aws/ec2-instance-connect
 %{_includedir}/aws/ec2
-%{_includedir}/aws/ecr-public
+%{_includedir}/aws/ec2-instance-connect
 %{_includedir}/aws/ecr
+%{_includedir}/aws/ecr-public
 %{_includedir}/aws/ecs
-%{_includedir}/aws/eks-auth
 %{_includedir}/aws/eks
+%{_includedir}/aws/eks-auth
 %{_includedir}/aws/elasticache
 %{_includedir}/aws/elasticbeanstalk
 %{_includedir}/aws/elasticfilesystem
 %{_includedir}/aws/elasticloadbalancing
 %{_includedir}/aws/elasticloadbalancingv2
 %{_includedir}/aws/elasticmapreduce
-%{_includedir}/aws/elastictranscoder
+%{_includedir}/aws/elementalinference
 %{_includedir}/aws/email
 %{_includedir}/aws/emr-containers
 %{_includedir}/aws/emr-serverless
@@ -686,11 +709,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/es
 %{_includedir}/aws/eventbridge
 %{_includedir}/aws/events
-%{_includedir}/aws/evidently
 %{_includedir}/aws/evs
-%{_includedir}/aws/external
-%{_includedir}/aws/finspace-data
 %{_includedir}/aws/finspace
+%{_includedir}/aws/finspace-data
 %{_includedir}/aws/firehose
 %{_includedir}/aws/fis
 %{_includedir}/aws/fms
@@ -722,38 +743,36 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/inspector-scan
 %{_includedir}/aws/inspector
 %{_includedir}/aws/inspector2
+%{_includedir}/aws/interconnect
 %{_includedir}/aws/internetmonitor
 %{_includedir}/aws/invoicing
+%{_includedir}/aws/iot
 %{_includedir}/aws/iot-data
 %{_includedir}/aws/iot-jobs-data
 %{_includedir}/aws/iot-managed-integrations
-%{_includedir}/aws/iot
-%{_includedir}/aws/iot1click-devices
-%{_includedir}/aws/iot1click-projects
-%{_includedir}/aws/iotanalytics
 %{_includedir}/aws/iotdeviceadvisor
 %{_includedir}/aws/iotevents-data
 %{_includedir}/aws/iotevents
-%{_includedir}/aws/iotfleethub
 %{_includedir}/aws/iotfleetwise
 %{_includedir}/aws/iotsecuretunneling
 %{_includedir}/aws/iotsitewise
 %{_includedir}/aws/iotthingsgraph
 %{_includedir}/aws/iottwinmaker
 %{_includedir}/aws/iotwireless
-%{_includedir}/aws/ivs-realtime
 %{_includedir}/aws/ivs
+%{_includedir}/aws/ivs-realtime
 %{_includedir}/aws/ivschat
 %{_includedir}/aws/kafka
 %{_includedir}/aws/kafkaconnect
 %{_includedir}/aws/kendra-ranking
 %{_includedir}/aws/kendra
 %{_includedir}/aws/keyspaces
+%{_includedir}/aws/keyspacesstreams
+%{_includedir}/aws/kinesis
 %{_includedir}/aws/kinesis-video-archived-media
 %{_includedir}/aws/kinesis-video-media
 %{_includedir}/aws/kinesis-video-signaling
 %{_includedir}/aws/kinesis-video-webrtc-storage
-%{_includedir}/aws/kinesis
 %{_includedir}/aws/kinesisanalytics
 %{_includedir}/aws/kinesisanalyticsv2
 %{_includedir}/aws/kinesisvideo
@@ -761,8 +780,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/lakeformation
 %{_includedir}/aws/lambda
 %{_includedir}/aws/launch-wizard
-%{_includedir}/aws/lex-models
 %{_includedir}/aws/lex
+%{_includedir}/aws/lex-models
 %{_includedir}/aws/lexv2-models
 %{_includedir}/aws/lexv2-runtime
 %{_includedir}/aws/license-manager-linux-subscriptions
@@ -772,8 +791,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/location
 %{_includedir}/aws/logs
 %{_includedir}/aws/lookoutequipment
-%{_includedir}/aws/lookoutmetrics
-%{_includedir}/aws/lookoutvision
 %{_includedir}/aws/m2
 %{_includedir}/aws/machinelearning
 %{_includedir}/aws/macie2
@@ -783,6 +800,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/marketplace-agreement
 %{_includedir}/aws/marketplace-catalog
 %{_includedir}/aws/marketplace-deployment
+%{_includedir}/aws/marketplace-discovery
 %{_includedir}/aws/marketplace-entitlement
 %{_includedir}/aws/marketplace-reporting
 %{_includedir}/aws/marketplacecommerceanalytics
@@ -804,11 +822,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/migrationhuborchestrator
 %{_includedir}/aws/migrationhubstrategy
 %{_includedir}/aws/monitoring
+%{_includedir}/aws/mpa
 %{_includedir}/aws/mq
 %{_includedir}/aws/mturk-requester
 %{_includedir}/aws/mwaa
-%{_includedir}/aws/neptune-graph
+%{_includedir}/aws/mwaa-serverless
 %{_includedir}/aws/neptune
+%{_includedir}/aws/neptune-graph
 %{_includedir}/aws/neptunedata
 %{_includedir}/aws/network-firewall
 %{_includedir}/aws/networkflowmonitor
@@ -816,30 +836,33 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/networkmonitor
 %{_includedir}/aws/notifications
 %{_includedir}/aws/notificationscontacts
+%{_includedir}/aws/nova-act
 %{_includedir}/aws/oam
 %{_includedir}/aws/observabilityadmin
+%{_includedir}/aws/odb
 %{_includedir}/aws/omics
 %{_includedir}/aws/opensearch
 %{_includedir}/aws/opensearchserverless
-%{_includedir}/aws/opsworks
-%{_includedir}/aws/opsworkscm
 %{_includedir}/aws/organizations
 %{_includedir}/aws/osis
 %{_includedir}/aws/outposts
 %{_includedir}/aws/panorama
+%{_includedir}/aws/partnercentral-account
+%{_includedir}/aws/partnercentral-benefits
+%{_includedir}/aws/partnercentral-channel
 %{_includedir}/aws/partnercentral-selling
-%{_includedir}/aws/payment-cryptography-data
 %{_includedir}/aws/payment-cryptography
+%{_includedir}/aws/payment-cryptography-data
 %{_includedir}/aws/pca-connector-ad
 %{_includedir}/aws/pca-connector-scep
 %{_includedir}/aws/pcs
+%{_includedir}/aws/personalize
 %{_includedir}/aws/personalize-events
 %{_includedir}/aws/personalize-runtime
-%{_includedir}/aws/personalize
 %{_includedir}/aws/pi
+%{_includedir}/aws/pinpoint
 %{_includedir}/aws/pinpoint-email
 %{_includedir}/aws/pinpoint-sms-voice-v2
-%{_includedir}/aws/pinpoint
 %{_includedir}/aws/pipes
 %{_includedir}/aws/polly
 %{_includedir}/aws/pricing
@@ -847,52 +870,55 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/qapps
 %{_includedir}/aws/qbusiness
 %{_includedir}/aws/qconnect
-%{_includedir}/aws/qldb-session
-%{_includedir}/aws/qldb
 %{_includedir}/aws/queues
 %{_includedir}/aws/quicksight
 %{_includedir}/aws/ram
 %{_includedir}/aws/rbin
-%{_includedir}/aws/rds-data
 %{_includedir}/aws/rds
+%{_includedir}/aws/rds-data
+%{_includedir}/aws/redshift
 %{_includedir}/aws/redshift-data
 %{_includedir}/aws/redshift-serverless
-%{_includedir}/aws/redshift
 %{_includedir}/aws/rekognition
 %{_includedir}/aws/repostspace
 %{_includedir}/aws/resiliencehub
 %{_includedir}/aws/resource-explorer-2
 %{_includedir}/aws/resource-groups
 %{_includedir}/aws/resourcegroupstaggingapi
-%{_includedir}/aws/robomaker
 %{_includedir}/aws/rolesanywhere
+%{_includedir}/aws/route53
 %{_includedir}/aws/route53-recovery-cluster
 %{_includedir}/aws/route53-recovery-control-config
 %{_includedir}/aws/route53-recovery-readiness
-%{_includedir}/aws/route53
 %{_includedir}/aws/route53domains
+%{_includedir}/aws/route53globalresolver
 %{_includedir}/aws/route53profiles
 %{_includedir}/aws/route53resolver
+%{_includedir}/aws/rtbfabric
 %{_includedir}/aws/rum
+%{_includedir}/aws/s3
 %{_includedir}/aws/s3-crt
 %{_includedir}/aws/s3-encryption
-%{_includedir}/aws/s3
 %{_includedir}/aws/s3control
+%{_includedir}/aws/s3files
 %{_includedir}/aws/s3outposts
 %{_includedir}/aws/s3tables
+%{_includedir}/aws/s3vectors
+%{_includedir}/aws/sagemaker
 %{_includedir}/aws/sagemaker-a2i-runtime
 %{_includedir}/aws/sagemaker-edge
 %{_includedir}/aws/sagemaker-featurestore-runtime
 %{_includedir}/aws/sagemaker-geospatial
 %{_includedir}/aws/sagemaker-metrics
 %{_includedir}/aws/sagemaker-runtime
-%{_includedir}/aws/sagemaker
+%{_includedir}/aws/sagemaker-runtime-http2
 %{_includedir}/aws/savingsplans
 %{_includedir}/aws/scheduler
 %{_includedir}/aws/schemas
 %{_includedir}/aws/sdb
 %{_includedir}/aws/secretsmanager
 %{_includedir}/aws/security-ir
+%{_includedir}/aws/securityagent
 %{_includedir}/aws/securityhub
 %{_includedir}/aws/securitylake
 %{_includedir}/aws/serverlessrepo
@@ -903,42 +929,35 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/sesv2
 %{_includedir}/aws/shield
 %{_includedir}/aws/signer
+%{_includedir}/aws/signer-data
+%{_includedir}/aws/signin
+%{_includedir}/aws/simpledbv2
 %{_includedir}/aws/simspaceweaver
 %{_includedir}/aws/sms-voice
-%{_includedir}/aws/sms
 %{_includedir}/aws/snow-device-management
 %{_includedir}/aws/snowball
 %{_includedir}/aws/sns
 %{_includedir}/aws/socialmessaging
 %{_includedir}/aws/sqs
+%{_includedir}/aws/ssm
 %{_includedir}/aws/ssm-contacts
 %{_includedir}/aws/ssm-guiconnect
 %{_includedir}/aws/ssm-incidents
 %{_includedir}/aws/ssm-quicksetup
 %{_includedir}/aws/ssm-sap
-%{_includedir}/aws/ssm
+%{_includedir}/aws/sso
 %{_includedir}/aws/sso-admin
 %{_includedir}/aws/sso-oidc
-%{_includedir}/aws/sso
 %{_includedir}/aws/states
 %{_includedir}/aws/storagegateway
 %{_includedir}/aws/sts
 %{_includedir}/aws/supplychain
-%{_includedir}/aws/support-app
 %{_includedir}/aws/support
+%{_includedir}/aws/support-app
+%{_includedir}/aws/sustainability
 %{_includedir}/aws/swf
 %{_includedir}/aws/synthetics
 %{_includedir}/aws/taxsettings
-%{_includedir}/aws/testing/mocks
-%{_includedir}/aws/testing/platform
-%{_includedir}/aws/testing/utils
-%{_includedir}/aws/testing/AwsCppSdkGTestSuite.h
-%{_includedir}/aws/testing/AwsProtocolTestHelpers.h
-%{_includedir}/aws/testing/AwsTestHelpers.h
-%{_includedir}/aws/testing/MemoryTesting.h
-%{_includedir}/aws/testing/ProxyConfig.h
-%{_includedir}/aws/testing/TestingEnvironment.h
-%{_includedir}/aws/testing/Testing_EXPORTS.h
 %{_includedir}/aws/text-to-speech
 %{_includedir}/aws/textract
 %{_includedir}/aws/timestream-influxdb
@@ -950,21 +969,23 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/transfer
 %{_includedir}/aws/translate
 %{_includedir}/aws/trustedadvisor
+%{_includedir}/aws/uxc
 %{_includedir}/aws/verifiedpermissions
 %{_includedir}/aws/voice-id
 %{_includedir}/aws/vpc-lattice
-%{_includedir}/aws/waf-regional
 %{_includedir}/aws/waf
+%{_includedir}/aws/waf-regional
 %{_includedir}/aws/wafv2
 %{_includedir}/aws/wellarchitected
+%{_includedir}/aws/wickr
 %{_includedir}/aws/wisdom
 %{_includedir}/aws/workdocs
-%{_includedir}/aws/worklink
 %{_includedir}/aws/workmail
 %{_includedir}/aws/workmailmessageflow
+%{_includedir}/aws/workspaces
+%{_includedir}/aws/workspaces-instances
 %{_includedir}/aws/workspaces-thin-client
 %{_includedir}/aws/workspaces-web
-%{_includedir}/aws/workspaces
 %{_includedir}/aws/xray
 %{_includedir}/smithy
 %{_libdir}/cmake/AWSSDK
@@ -972,8 +993,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-access-management
 %{_libdir}/cmake/aws-cpp-sdk-accessanalyzer
 %{_libdir}/cmake/aws-cpp-sdk-account
-%{_libdir}/cmake/aws-cpp-sdk-acm-pca
 %{_libdir}/cmake/aws-cpp-sdk-acm
+%{_libdir}/cmake/aws-cpp-sdk-acm-pca
+%{_libdir}/cmake/aws-cpp-sdk-aiops
 %{_libdir}/cmake/aws-cpp-sdk-amp
 %{_libdir}/cmake/aws-cpp-sdk-amplify
 %{_libdir}/cmake/aws-cpp-sdk-amplifybackend
@@ -994,7 +1016,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-apprunner
 %{_libdir}/cmake/aws-cpp-sdk-appstream
 %{_libdir}/cmake/aws-cpp-sdk-appsync
-%{_libdir}/cmake/aws-cpp-sdk-apptest
+%{_libdir}/cmake/aws-cpp-sdk-arc-region-switch
 %{_libdir}/cmake/aws-cpp-sdk-arc-zonal-shift
 %{_libdir}/cmake/aws-cpp-sdk-artifact
 %{_libdir}/cmake/aws-cpp-sdk-athena
@@ -1007,10 +1029,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-backup
 %{_libdir}/cmake/aws-cpp-sdk-backupsearch
 %{_libdir}/cmake/aws-cpp-sdk-batch
+%{_libdir}/cmake/aws-cpp-sdk-bcm-dashboards
 %{_libdir}/cmake/aws-cpp-sdk-bcm-data-exports
 %{_libdir}/cmake/aws-cpp-sdk-bcm-pricing-calculator
-%{_libdir}/cmake/aws-cpp-sdk-bedrock-agent-runtime
+%{_libdir}/cmake/aws-cpp-sdk-bcm-recommended-actions
 %{_libdir}/cmake/aws-cpp-sdk-bedrock-agent
+%{_libdir}/cmake/aws-cpp-sdk-bedrock-agent-runtime
+%{_libdir}/cmake/aws-cpp-sdk-bedrock-agentcore
+%{_libdir}/cmake/aws-cpp-sdk-bedrock-agentcore-control
 %{_libdir}/cmake/aws-cpp-sdk-bedrock-data-automation-runtime
 %{_libdir}/cmake/aws-cpp-sdk-bedrock-data-automation
 %{_libdir}/cmake/aws-cpp-sdk-bedrock-runtime
@@ -1021,12 +1047,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-budgets
 %{_libdir}/cmake/aws-cpp-sdk-ce
 %{_libdir}/cmake/aws-cpp-sdk-chatbot
+%{_libdir}/cmake/aws-cpp-sdk-chime
 %{_libdir}/cmake/aws-cpp-sdk-chime-sdk-identity
 %{_libdir}/cmake/aws-cpp-sdk-chime-sdk-media-pipelines
 %{_libdir}/cmake/aws-cpp-sdk-chime-sdk-meetings
 %{_libdir}/cmake/aws-cpp-sdk-chime-sdk-messaging
 %{_libdir}/cmake/aws-cpp-sdk-chime-sdk-voice
-%{_libdir}/cmake/aws-cpp-sdk-chime
 %{_libdir}/cmake/aws-cpp-sdk-cleanrooms
 %{_libdir}/cmake/aws-cpp-sdk-cleanroomsml
 %{_libdir}/cmake/aws-cpp-sdk-cloud9
@@ -1039,8 +1065,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-cloudhsmv2
 %{_libdir}/cmake/aws-cpp-sdk-cloudsearch
 %{_libdir}/cmake/aws-cpp-sdk-cloudsearchdomain
-%{_libdir}/cmake/aws-cpp-sdk-cloudtrail-data
 %{_libdir}/cmake/aws-cpp-sdk-cloudtrail
+%{_libdir}/cmake/aws-cpp-sdk-cloudtrail-data
 %{_libdir}/cmake/aws-cpp-sdk-codeartifact
 %{_libdir}/cmake/aws-cpp-sdk-codebuild
 %{_libdir}/cmake/aws-cpp-sdk-codecatalyst
@@ -1059,12 +1085,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-comprehend
 %{_libdir}/cmake/aws-cpp-sdk-comprehendmedical
 %{_libdir}/cmake/aws-cpp-sdk-compute-optimizer
+%{_libdir}/cmake/aws-cpp-sdk-compute-optimizer-automation
 %{_libdir}/cmake/aws-cpp-sdk-config
-%{_libdir}/cmake/aws-cpp-sdk-connect-contact-lens
 %{_libdir}/cmake/aws-cpp-sdk-connect
+%{_libdir}/cmake/aws-cpp-sdk-connect-contact-lens
 %{_libdir}/cmake/aws-cpp-sdk-connectcampaigns
 %{_libdir}/cmake/aws-cpp-sdk-connectcampaignsv2
 %{_libdir}/cmake/aws-cpp-sdk-connectcases
+%{_libdir}/cmake/aws-cpp-sdk-connecthealth
 %{_libdir}/cmake/aws-cpp-sdk-connectparticipant
 %{_libdir}/cmake/aws-cpp-sdk-controlcatalog
 %{_libdir}/cmake/aws-cpp-sdk-controltower
@@ -1081,6 +1109,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-deadline
 %{_libdir}/cmake/aws-cpp-sdk-detective
 %{_libdir}/cmake/aws-cpp-sdk-devicefarm
+%{_libdir}/cmake/aws-cpp-sdk-devops-agent
 %{_libdir}/cmake/aws-cpp-sdk-devops-guru
 %{_libdir}/cmake/aws-cpp-sdk-directconnect
 %{_libdir}/cmake/aws-cpp-sdk-directory-service-data
@@ -1095,20 +1124,20 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-dynamodb
 %{_libdir}/cmake/aws-cpp-sdk-dynamodbstreams
 %{_libdir}/cmake/aws-cpp-sdk-ebs
-%{_libdir}/cmake/aws-cpp-sdk-ec2-instance-connect
 %{_libdir}/cmake/aws-cpp-sdk-ec2
-%{_libdir}/cmake/aws-cpp-sdk-ecr-public
+%{_libdir}/cmake/aws-cpp-sdk-ec2-instance-connect
 %{_libdir}/cmake/aws-cpp-sdk-ecr
+%{_libdir}/cmake/aws-cpp-sdk-ecr-public
 %{_libdir}/cmake/aws-cpp-sdk-ecs
-%{_libdir}/cmake/aws-cpp-sdk-eks-auth
 %{_libdir}/cmake/aws-cpp-sdk-eks
+%{_libdir}/cmake/aws-cpp-sdk-eks-auth
 %{_libdir}/cmake/aws-cpp-sdk-elasticache
 %{_libdir}/cmake/aws-cpp-sdk-elasticbeanstalk
 %{_libdir}/cmake/aws-cpp-sdk-elasticfilesystem
 %{_libdir}/cmake/aws-cpp-sdk-elasticloadbalancing
 %{_libdir}/cmake/aws-cpp-sdk-elasticloadbalancingv2
 %{_libdir}/cmake/aws-cpp-sdk-elasticmapreduce
-%{_libdir}/cmake/aws-cpp-sdk-elastictranscoder
+%{_libdir}/cmake/aws-cpp-sdk-elementalinference
 %{_libdir}/cmake/aws-cpp-sdk-email
 %{_libdir}/cmake/aws-cpp-sdk-emr-containers
 %{_libdir}/cmake/aws-cpp-sdk-emr-serverless
@@ -1116,10 +1145,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-es
 %{_libdir}/cmake/aws-cpp-sdk-eventbridge
 %{_libdir}/cmake/aws-cpp-sdk-events
-%{_libdir}/cmake/aws-cpp-sdk-evidently
 %{_libdir}/cmake/aws-cpp-sdk-evs
-%{_libdir}/cmake/aws-cpp-sdk-finspace-data
 %{_libdir}/cmake/aws-cpp-sdk-finspace
+%{_libdir}/cmake/aws-cpp-sdk-finspace-data
 %{_libdir}/cmake/aws-cpp-sdk-firehose
 %{_libdir}/cmake/aws-cpp-sdk-fis
 %{_libdir}/cmake/aws-cpp-sdk-fms
@@ -1151,38 +1179,36 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-inspector-scan
 %{_libdir}/cmake/aws-cpp-sdk-inspector
 %{_libdir}/cmake/aws-cpp-sdk-inspector2
+%{_libdir}/cmake/aws-cpp-sdk-interconnect
 %{_libdir}/cmake/aws-cpp-sdk-internetmonitor
 %{_libdir}/cmake/aws-cpp-sdk-invoicing
+%{_libdir}/cmake/aws-cpp-sdk-iot
 %{_libdir}/cmake/aws-cpp-sdk-iot-data
 %{_libdir}/cmake/aws-cpp-sdk-iot-jobs-data
 %{_libdir}/cmake/aws-cpp-sdk-iot-managed-integrations
-%{_libdir}/cmake/aws-cpp-sdk-iot
-%{_libdir}/cmake/aws-cpp-sdk-iot1click-devices
-%{_libdir}/cmake/aws-cpp-sdk-iot1click-projects
-%{_libdir}/cmake/aws-cpp-sdk-iotanalytics
 %{_libdir}/cmake/aws-cpp-sdk-iotdeviceadvisor
-%{_libdir}/cmake/aws-cpp-sdk-iotevents-data
 %{_libdir}/cmake/aws-cpp-sdk-iotevents
-%{_libdir}/cmake/aws-cpp-sdk-iotfleethub
+%{_libdir}/cmake/aws-cpp-sdk-iotevents-data
 %{_libdir}/cmake/aws-cpp-sdk-iotfleetwise
 %{_libdir}/cmake/aws-cpp-sdk-iotsecuretunneling
 %{_libdir}/cmake/aws-cpp-sdk-iotsitewise
 %{_libdir}/cmake/aws-cpp-sdk-iotthingsgraph
 %{_libdir}/cmake/aws-cpp-sdk-iottwinmaker
 %{_libdir}/cmake/aws-cpp-sdk-iotwireless
-%{_libdir}/cmake/aws-cpp-sdk-ivs-realtime
 %{_libdir}/cmake/aws-cpp-sdk-ivs
+%{_libdir}/cmake/aws-cpp-sdk-ivs-realtime
 %{_libdir}/cmake/aws-cpp-sdk-ivschat
 %{_libdir}/cmake/aws-cpp-sdk-kafka
 %{_libdir}/cmake/aws-cpp-sdk-kafkaconnect
-%{_libdir}/cmake/aws-cpp-sdk-kendra-ranking
 %{_libdir}/cmake/aws-cpp-sdk-kendra
+%{_libdir}/cmake/aws-cpp-sdk-kendra-ranking
 %{_libdir}/cmake/aws-cpp-sdk-keyspaces
+%{_libdir}/cmake/aws-cpp-sdk-keyspacesstreams
+%{_libdir}/cmake/aws-cpp-sdk-kinesis
 %{_libdir}/cmake/aws-cpp-sdk-kinesis-video-archived-media
 %{_libdir}/cmake/aws-cpp-sdk-kinesis-video-media
 %{_libdir}/cmake/aws-cpp-sdk-kinesis-video-signaling
 %{_libdir}/cmake/aws-cpp-sdk-kinesis-video-webrtc-storage
-%{_libdir}/cmake/aws-cpp-sdk-kinesis
 %{_libdir}/cmake/aws-cpp-sdk-kinesisanalytics
 %{_libdir}/cmake/aws-cpp-sdk-kinesisanalyticsv2
 %{_libdir}/cmake/aws-cpp-sdk-kinesisvideo
@@ -1190,36 +1216,35 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-lakeformation
 %{_libdir}/cmake/aws-cpp-sdk-lambda
 %{_libdir}/cmake/aws-cpp-sdk-launch-wizard
-%{_libdir}/cmake/aws-cpp-sdk-lex-models
 %{_libdir}/cmake/aws-cpp-sdk-lex
+%{_libdir}/cmake/aws-cpp-sdk-lex-models
 %{_libdir}/cmake/aws-cpp-sdk-lexv2-models
 %{_libdir}/cmake/aws-cpp-sdk-lexv2-runtime
+%{_libdir}/cmake/aws-cpp-sdk-license-manager
 %{_libdir}/cmake/aws-cpp-sdk-license-manager-linux-subscriptions
 %{_libdir}/cmake/aws-cpp-sdk-license-manager-user-subscriptions
-%{_libdir}/cmake/aws-cpp-sdk-license-manager
 %{_libdir}/cmake/aws-cpp-sdk-lightsail
 %{_libdir}/cmake/aws-cpp-sdk-location
 %{_libdir}/cmake/aws-cpp-sdk-logs
 %{_libdir}/cmake/aws-cpp-sdk-lookoutequipment
-%{_libdir}/cmake/aws-cpp-sdk-lookoutmetrics
-%{_libdir}/cmake/aws-cpp-sdk-lookoutvision
 %{_libdir}/cmake/aws-cpp-sdk-m2
 %{_libdir}/cmake/aws-cpp-sdk-machinelearning
 %{_libdir}/cmake/aws-cpp-sdk-macie2
 %{_libdir}/cmake/aws-cpp-sdk-mailmanager
-%{_libdir}/cmake/aws-cpp-sdk-managedblockchain-query
 %{_libdir}/cmake/aws-cpp-sdk-managedblockchain
+%{_libdir}/cmake/aws-cpp-sdk-managedblockchain-query
 %{_libdir}/cmake/aws-cpp-sdk-marketplace-agreement
 %{_libdir}/cmake/aws-cpp-sdk-marketplace-catalog
 %{_libdir}/cmake/aws-cpp-sdk-marketplace-deployment
+%{_libdir}/cmake/aws-cpp-sdk-marketplace-discovery
 %{_libdir}/cmake/aws-cpp-sdk-marketplace-entitlement
 %{_libdir}/cmake/aws-cpp-sdk-marketplace-reporting
 %{_libdir}/cmake/aws-cpp-sdk-marketplacecommerceanalytics
 %{_libdir}/cmake/aws-cpp-sdk-mediaconnect
 %{_libdir}/cmake/aws-cpp-sdk-mediaconvert
 %{_libdir}/cmake/aws-cpp-sdk-medialive
-%{_libdir}/cmake/aws-cpp-sdk-mediapackage-vod
 %{_libdir}/cmake/aws-cpp-sdk-mediapackage
+%{_libdir}/cmake/aws-cpp-sdk-mediapackage-vod
 %{_libdir}/cmake/aws-cpp-sdk-mediapackagev2
 %{_libdir}/cmake/aws-cpp-sdk-mediastore-data
 %{_libdir}/cmake/aws-cpp-sdk-mediastore
@@ -1233,11 +1258,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-migrationhuborchestrator
 %{_libdir}/cmake/aws-cpp-sdk-migrationhubstrategy
 %{_libdir}/cmake/aws-cpp-sdk-monitoring
+%{_libdir}/cmake/aws-cpp-sdk-mpa
 %{_libdir}/cmake/aws-cpp-sdk-mq
 %{_libdir}/cmake/aws-cpp-sdk-mturk-requester
 %{_libdir}/cmake/aws-cpp-sdk-mwaa
-%{_libdir}/cmake/aws-cpp-sdk-neptune-graph
+%{_libdir}/cmake/aws-cpp-sdk-mwaa-serverless
 %{_libdir}/cmake/aws-cpp-sdk-neptune
+%{_libdir}/cmake/aws-cpp-sdk-neptune-graph
 %{_libdir}/cmake/aws-cpp-sdk-neptunedata
 %{_libdir}/cmake/aws-cpp-sdk-network-firewall
 %{_libdir}/cmake/aws-cpp-sdk-networkflowmonitor
@@ -1245,30 +1272,33 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-networkmonitor
 %{_libdir}/cmake/aws-cpp-sdk-notifications
 %{_libdir}/cmake/aws-cpp-sdk-notificationscontacts
+%{_libdir}/cmake/aws-cpp-sdk-nova-act
 %{_libdir}/cmake/aws-cpp-sdk-oam
 %{_libdir}/cmake/aws-cpp-sdk-observabilityadmin
+%{_libdir}/cmake/aws-cpp-sdk-odb
 %{_libdir}/cmake/aws-cpp-sdk-omics
 %{_libdir}/cmake/aws-cpp-sdk-opensearch
 %{_libdir}/cmake/aws-cpp-sdk-opensearchserverless
-%{_libdir}/cmake/aws-cpp-sdk-opsworks
-%{_libdir}/cmake/aws-cpp-sdk-opsworkscm
 %{_libdir}/cmake/aws-cpp-sdk-organizations
 %{_libdir}/cmake/aws-cpp-sdk-osis
 %{_libdir}/cmake/aws-cpp-sdk-outposts
 %{_libdir}/cmake/aws-cpp-sdk-panorama
+%{_libdir}/cmake/aws-cpp-sdk-partnercentral-account
+%{_libdir}/cmake/aws-cpp-sdk-partnercentral-benefits
+%{_libdir}/cmake/aws-cpp-sdk-partnercentral-channel
 %{_libdir}/cmake/aws-cpp-sdk-partnercentral-selling
-%{_libdir}/cmake/aws-cpp-sdk-payment-cryptography-data
 %{_libdir}/cmake/aws-cpp-sdk-payment-cryptography
+%{_libdir}/cmake/aws-cpp-sdk-payment-cryptography-data
 %{_libdir}/cmake/aws-cpp-sdk-pca-connector-ad
 %{_libdir}/cmake/aws-cpp-sdk-pca-connector-scep
 %{_libdir}/cmake/aws-cpp-sdk-pcs
+%{_libdir}/cmake/aws-cpp-sdk-personalize
 %{_libdir}/cmake/aws-cpp-sdk-personalize-events
 %{_libdir}/cmake/aws-cpp-sdk-personalize-runtime
-%{_libdir}/cmake/aws-cpp-sdk-personalize
 %{_libdir}/cmake/aws-cpp-sdk-pi
+%{_libdir}/cmake/aws-cpp-sdk-pinpoint
 %{_libdir}/cmake/aws-cpp-sdk-pinpoint-email
 %{_libdir}/cmake/aws-cpp-sdk-pinpoint-sms-voice-v2
-%{_libdir}/cmake/aws-cpp-sdk-pinpoint
 %{_libdir}/cmake/aws-cpp-sdk-pipes
 %{_libdir}/cmake/aws-cpp-sdk-polly
 %{_libdir}/cmake/aws-cpp-sdk-pricing
@@ -1276,85 +1306,91 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-qapps
 %{_libdir}/cmake/aws-cpp-sdk-qbusiness
 %{_libdir}/cmake/aws-cpp-sdk-qconnect
-%{_libdir}/cmake/aws-cpp-sdk-qldb-session
-%{_libdir}/cmake/aws-cpp-sdk-qldb
 %{_libdir}/cmake/aws-cpp-sdk-queues
 %{_libdir}/cmake/aws-cpp-sdk-quicksight
 %{_libdir}/cmake/aws-cpp-sdk-ram
 %{_libdir}/cmake/aws-cpp-sdk-rbin
-%{_libdir}/cmake/aws-cpp-sdk-rds-data
 %{_libdir}/cmake/aws-cpp-sdk-rds
+%{_libdir}/cmake/aws-cpp-sdk-rds-data
+%{_libdir}/cmake/aws-cpp-sdk-redshift
 %{_libdir}/cmake/aws-cpp-sdk-redshift-data
 %{_libdir}/cmake/aws-cpp-sdk-redshift-serverless
-%{_libdir}/cmake/aws-cpp-sdk-redshift
 %{_libdir}/cmake/aws-cpp-sdk-rekognition
 %{_libdir}/cmake/aws-cpp-sdk-repostspace
 %{_libdir}/cmake/aws-cpp-sdk-resiliencehub
 %{_libdir}/cmake/aws-cpp-sdk-resource-explorer-2
 %{_libdir}/cmake/aws-cpp-sdk-resource-groups
 %{_libdir}/cmake/aws-cpp-sdk-resourcegroupstaggingapi
-%{_libdir}/cmake/aws-cpp-sdk-robomaker
 %{_libdir}/cmake/aws-cpp-sdk-rolesanywhere
+%{_libdir}/cmake/aws-cpp-sdk-route53
 %{_libdir}/cmake/aws-cpp-sdk-route53-recovery-cluster
 %{_libdir}/cmake/aws-cpp-sdk-route53-recovery-control-config
 %{_libdir}/cmake/aws-cpp-sdk-route53-recovery-readiness
-%{_libdir}/cmake/aws-cpp-sdk-route53
 %{_libdir}/cmake/aws-cpp-sdk-route53domains
+%{_libdir}/cmake/aws-cpp-sdk-route53globalresolver
 %{_libdir}/cmake/aws-cpp-sdk-route53profiles
 %{_libdir}/cmake/aws-cpp-sdk-route53resolver
+%{_libdir}/cmake/aws-cpp-sdk-rtbfabric
 %{_libdir}/cmake/aws-cpp-sdk-rum
+%{_libdir}/cmake/aws-cpp-sdk-s3
 %{_libdir}/cmake/aws-cpp-sdk-s3-crt
 %{_libdir}/cmake/aws-cpp-sdk-s3-encryption
-%{_libdir}/cmake/aws-cpp-sdk-s3
 %{_libdir}/cmake/aws-cpp-sdk-s3control
+%{_libdir}/cmake/aws-cpp-sdk-s3files
 %{_libdir}/cmake/aws-cpp-sdk-s3outposts
 %{_libdir}/cmake/aws-cpp-sdk-s3tables
+%{_libdir}/cmake/aws-cpp-sdk-s3vectors
+%{_libdir}/cmake/aws-cpp-sdk-sagemaker
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-a2i-runtime
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-edge
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-featurestore-runtime
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-geospatial
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-metrics
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-runtime
-%{_libdir}/cmake/aws-cpp-sdk-sagemaker
+%{_libdir}/cmake/aws-cpp-sdk-sagemaker-runtime-http2
 %{_libdir}/cmake/aws-cpp-sdk-savingsplans
 %{_libdir}/cmake/aws-cpp-sdk-scheduler
 %{_libdir}/cmake/aws-cpp-sdk-schemas
 %{_libdir}/cmake/aws-cpp-sdk-sdb
 %{_libdir}/cmake/aws-cpp-sdk-secretsmanager
 %{_libdir}/cmake/aws-cpp-sdk-security-ir
+%{_libdir}/cmake/aws-cpp-sdk-securityagent
 %{_libdir}/cmake/aws-cpp-sdk-securityhub
 %{_libdir}/cmake/aws-cpp-sdk-securitylake
 %{_libdir}/cmake/aws-cpp-sdk-serverlessrepo
 %{_libdir}/cmake/aws-cpp-sdk-service-quotas
-%{_libdir}/cmake/aws-cpp-sdk-servicecatalog-appregistry
 %{_libdir}/cmake/aws-cpp-sdk-servicecatalog
+%{_libdir}/cmake/aws-cpp-sdk-servicecatalog-appregistry
 %{_libdir}/cmake/aws-cpp-sdk-servicediscovery
 %{_libdir}/cmake/aws-cpp-sdk-sesv2
 %{_libdir}/cmake/aws-cpp-sdk-shield
 %{_libdir}/cmake/aws-cpp-sdk-signer
+%{_libdir}/cmake/aws-cpp-sdk-signer-data
+%{_libdir}/cmake/aws-cpp-sdk-signin
+%{_libdir}/cmake/aws-cpp-sdk-simpledbv2
 %{_libdir}/cmake/aws-cpp-sdk-simspaceweaver
 %{_libdir}/cmake/aws-cpp-sdk-sms-voice
-%{_libdir}/cmake/aws-cpp-sdk-sms
 %{_libdir}/cmake/aws-cpp-sdk-snow-device-management
 %{_libdir}/cmake/aws-cpp-sdk-snowball
 %{_libdir}/cmake/aws-cpp-sdk-sns
 %{_libdir}/cmake/aws-cpp-sdk-socialmessaging
 %{_libdir}/cmake/aws-cpp-sdk-sqs
+%{_libdir}/cmake/aws-cpp-sdk-ssm
 %{_libdir}/cmake/aws-cpp-sdk-ssm-contacts
 %{_libdir}/cmake/aws-cpp-sdk-ssm-guiconnect
 %{_libdir}/cmake/aws-cpp-sdk-ssm-incidents
 %{_libdir}/cmake/aws-cpp-sdk-ssm-quicksetup
 %{_libdir}/cmake/aws-cpp-sdk-ssm-sap
-%{_libdir}/cmake/aws-cpp-sdk-ssm
+%{_libdir}/cmake/aws-cpp-sdk-sso
 %{_libdir}/cmake/aws-cpp-sdk-sso-admin
 %{_libdir}/cmake/aws-cpp-sdk-sso-oidc
-%{_libdir}/cmake/aws-cpp-sdk-sso
 %{_libdir}/cmake/aws-cpp-sdk-states
 %{_libdir}/cmake/aws-cpp-sdk-storagegateway
 %{_libdir}/cmake/aws-cpp-sdk-sts
 %{_libdir}/cmake/aws-cpp-sdk-supplychain
 %{_libdir}/cmake/aws-cpp-sdk-support-app
 %{_libdir}/cmake/aws-cpp-sdk-support
+%{_libdir}/cmake/aws-cpp-sdk-sustainability
 %{_libdir}/cmake/aws-cpp-sdk-swf
 %{_libdir}/cmake/aws-cpp-sdk-synthetics
 %{_libdir}/cmake/aws-cpp-sdk-taxsettings
@@ -1369,28 +1405,31 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-transfer
 %{_libdir}/cmake/aws-cpp-sdk-translate
 %{_libdir}/cmake/aws-cpp-sdk-trustedadvisor
+%{_libdir}/cmake/aws-cpp-sdk-uxc
 %{_libdir}/cmake/aws-cpp-sdk-verifiedpermissions
 %{_libdir}/cmake/aws-cpp-sdk-voice-id
 %{_libdir}/cmake/aws-cpp-sdk-vpc-lattice
-%{_libdir}/cmake/aws-cpp-sdk-waf-regional
 %{_libdir}/cmake/aws-cpp-sdk-waf
+%{_libdir}/cmake/aws-cpp-sdk-waf-regional
 %{_libdir}/cmake/aws-cpp-sdk-wafv2
 %{_libdir}/cmake/aws-cpp-sdk-wellarchitected
+%{_libdir}/cmake/aws-cpp-sdk-wickr
 %{_libdir}/cmake/aws-cpp-sdk-wisdom
 %{_libdir}/cmake/aws-cpp-sdk-workdocs
-%{_libdir}/cmake/aws-cpp-sdk-worklink
 %{_libdir}/cmake/aws-cpp-sdk-workmail
 %{_libdir}/cmake/aws-cpp-sdk-workmailmessageflow
+%{_libdir}/cmake/aws-cpp-sdk-workspaces
+%{_libdir}/cmake/aws-cpp-sdk-workspaces-instances
 %{_libdir}/cmake/aws-cpp-sdk-workspaces-thin-client
 %{_libdir}/cmake/aws-cpp-sdk-workspaces-web
-%{_libdir}/cmake/aws-cpp-sdk-workspaces
 %{_libdir}/cmake/aws-cpp-sdk-xray
 %{_pkgconfigdir}/aws-cpp-sdk-AWSMigrationHub.pc
 %{_pkgconfigdir}/aws-cpp-sdk-access-management.pc
 %{_pkgconfigdir}/aws-cpp-sdk-accessanalyzer.pc
 %{_pkgconfigdir}/aws-cpp-sdk-account.pc
-%{_pkgconfigdir}/aws-cpp-sdk-acm-pca.pc
 %{_pkgconfigdir}/aws-cpp-sdk-acm.pc
+%{_pkgconfigdir}/aws-cpp-sdk-acm-pca.pc
+%{_pkgconfigdir}/aws-cpp-sdk-aiops.pc
 %{_pkgconfigdir}/aws-cpp-sdk-amp.pc
 %{_pkgconfigdir}/aws-cpp-sdk-amplify.pc
 %{_pkgconfigdir}/aws-cpp-sdk-amplifybackend.pc
@@ -1411,27 +1450,31 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-apprunner.pc
 %{_pkgconfigdir}/aws-cpp-sdk-appstream.pc
 %{_pkgconfigdir}/aws-cpp-sdk-appsync.pc
-%{_pkgconfigdir}/aws-cpp-sdk-apptest.pc
+%{_pkgconfigdir}/aws-cpp-sdk-arc-region-switch.pc
 %{_pkgconfigdir}/aws-cpp-sdk-arc-zonal-shift.pc
 %{_pkgconfigdir}/aws-cpp-sdk-artifact.pc
 %{_pkgconfigdir}/aws-cpp-sdk-athena.pc
 %{_pkgconfigdir}/aws-cpp-sdk-auditmanager.pc
-%{_pkgconfigdir}/aws-cpp-sdk-autoscaling-plans.pc
 %{_pkgconfigdir}/aws-cpp-sdk-autoscaling.pc
+%{_pkgconfigdir}/aws-cpp-sdk-autoscaling-plans.pc
 %{_pkgconfigdir}/aws-cpp-sdk-awstransfer.pc
 %{_pkgconfigdir}/aws-cpp-sdk-b2bi.pc
-%{_pkgconfigdir}/aws-cpp-sdk-backup-gateway.pc
 %{_pkgconfigdir}/aws-cpp-sdk-backup.pc
+%{_pkgconfigdir}/aws-cpp-sdk-backup-gateway.pc
 %{_pkgconfigdir}/aws-cpp-sdk-backupsearch.pc
 %{_pkgconfigdir}/aws-cpp-sdk-batch.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bcm-dashboards.pc
 %{_pkgconfigdir}/aws-cpp-sdk-bcm-data-exports.pc
 %{_pkgconfigdir}/aws-cpp-sdk-bcm-pricing-calculator.pc
-%{_pkgconfigdir}/aws-cpp-sdk-bedrock-agent-runtime.pc
-%{_pkgconfigdir}/aws-cpp-sdk-bedrock-agent.pc
-%{_pkgconfigdir}/aws-cpp-sdk-bedrock-data-automation-runtime.pc
-%{_pkgconfigdir}/aws-cpp-sdk-bedrock-data-automation.pc
-%{_pkgconfigdir}/aws-cpp-sdk-bedrock-runtime.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bcm-recommended-actions.pc
 %{_pkgconfigdir}/aws-cpp-sdk-bedrock.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bedrock-agent.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bedrock-agent-runtime.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bedrock-agentcore.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bedrock-agentcore-control.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bedrock-data-automation.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bedrock-data-automation-runtime.pc
+%{_pkgconfigdir}/aws-cpp-sdk-bedrock-runtime.pc
 %{_pkgconfigdir}/aws-cpp-sdk-billing.pc
 %{_pkgconfigdir}/aws-cpp-sdk-billingconductor.pc
 %{_pkgconfigdir}/aws-cpp-sdk-braket.pc
@@ -1456,8 +1499,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-cloudhsmv2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-cloudsearch.pc
 %{_pkgconfigdir}/aws-cpp-sdk-cloudsearchdomain.pc
-%{_pkgconfigdir}/aws-cpp-sdk-cloudtrail-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-cloudtrail.pc
+%{_pkgconfigdir}/aws-cpp-sdk-cloudtrail-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-codeartifact.pc
 %{_pkgconfigdir}/aws-cpp-sdk-codebuild.pc
 %{_pkgconfigdir}/aws-cpp-sdk-codecatalyst.pc
@@ -1477,12 +1520,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-comprehendmedical.pc
 %{_pkgconfigdir}/aws-cpp-sdk-compute-optimizer.pc
 %{_pkgconfigdir}/aws-cpp-sdk-config.pc
-%{_pkgconfigdir}/aws-cpp-sdk-connect-contact-lens.pc
 %{_pkgconfigdir}/aws-cpp-sdk-connect.pc
+%{_pkgconfigdir}/aws-cpp-sdk-connect-contact-lens.pc
 %{_pkgconfigdir}/aws-cpp-sdk-connectcampaigns.pc
 %{_pkgconfigdir}/aws-cpp-sdk-connectcampaignsv2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-connectcases.pc
 %{_pkgconfigdir}/aws-cpp-sdk-connectparticipant.pc
+%{_pkgconfigdir}/aws-cpp-sdk-compute-optimizer-automation.pc
+%{_pkgconfigdir}/aws-cpp-sdk-connecthealth.pc
 %{_pkgconfigdir}/aws-cpp-sdk-controlcatalog.pc
 %{_pkgconfigdir}/aws-cpp-sdk-controltower.pc
 %{_pkgconfigdir}/aws-cpp-sdk-core.pc
@@ -1498,34 +1543,35 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-deadline.pc
 %{_pkgconfigdir}/aws-cpp-sdk-detective.pc
 %{_pkgconfigdir}/aws-cpp-sdk-devicefarm.pc
+%{_pkgconfigdir}/aws-cpp-sdk-devops-agent.pc
 %{_pkgconfigdir}/aws-cpp-sdk-devops-guru.pc
 %{_pkgconfigdir}/aws-cpp-sdk-directconnect.pc
 %{_pkgconfigdir}/aws-cpp-sdk-directory-service-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-discovery.pc
 %{_pkgconfigdir}/aws-cpp-sdk-dlm.pc
 %{_pkgconfigdir}/aws-cpp-sdk-dms.pc
-%{_pkgconfigdir}/aws-cpp-sdk-docdb-elastic.pc
 %{_pkgconfigdir}/aws-cpp-sdk-docdb.pc
+%{_pkgconfigdir}/aws-cpp-sdk-docdb-elastic.pc
 %{_pkgconfigdir}/aws-cpp-sdk-drs.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ds.pc
 %{_pkgconfigdir}/aws-cpp-sdk-dsql.pc
 %{_pkgconfigdir}/aws-cpp-sdk-dynamodb.pc
 %{_pkgconfigdir}/aws-cpp-sdk-dynamodbstreams.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ebs.pc
-%{_pkgconfigdir}/aws-cpp-sdk-ec2-instance-connect.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ec2.pc
-%{_pkgconfigdir}/aws-cpp-sdk-ecr-public.pc
+%{_pkgconfigdir}/aws-cpp-sdk-ec2-instance-connect.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ecr.pc
+%{_pkgconfigdir}/aws-cpp-sdk-ecr-public.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ecs.pc
-%{_pkgconfigdir}/aws-cpp-sdk-eks-auth.pc
 %{_pkgconfigdir}/aws-cpp-sdk-eks.pc
+%{_pkgconfigdir}/aws-cpp-sdk-eks-auth.pc
 %{_pkgconfigdir}/aws-cpp-sdk-elasticache.pc
 %{_pkgconfigdir}/aws-cpp-sdk-elasticbeanstalk.pc
 %{_pkgconfigdir}/aws-cpp-sdk-elasticfilesystem.pc
 %{_pkgconfigdir}/aws-cpp-sdk-elasticloadbalancing.pc
 %{_pkgconfigdir}/aws-cpp-sdk-elasticloadbalancingv2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-elasticmapreduce.pc
-%{_pkgconfigdir}/aws-cpp-sdk-elastictranscoder.pc
+%{_pkgconfigdir}/aws-cpp-sdk-elementalinference.pc
 %{_pkgconfigdir}/aws-cpp-sdk-email.pc
 %{_pkgconfigdir}/aws-cpp-sdk-emr-containers.pc
 %{_pkgconfigdir}/aws-cpp-sdk-emr-serverless.pc
@@ -1533,10 +1579,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-es.pc
 %{_pkgconfigdir}/aws-cpp-sdk-eventbridge.pc
 %{_pkgconfigdir}/aws-cpp-sdk-events.pc
-%{_pkgconfigdir}/aws-cpp-sdk-evidently.pc
 %{_pkgconfigdir}/aws-cpp-sdk-evs.pc
-%{_pkgconfigdir}/aws-cpp-sdk-finspace-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-finspace.pc
+%{_pkgconfigdir}/aws-cpp-sdk-finspace-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-firehose.pc
 %{_pkgconfigdir}/aws-cpp-sdk-fis.pc
 %{_pkgconfigdir}/aws-cpp-sdk-fms.pc
@@ -1565,36 +1610,34 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-identitystore.pc
 %{_pkgconfigdir}/aws-cpp-sdk-imagebuilder.pc
 %{_pkgconfigdir}/aws-cpp-sdk-importexport.pc
-%{_pkgconfigdir}/aws-cpp-sdk-inspector-scan.pc
 %{_pkgconfigdir}/aws-cpp-sdk-inspector.pc
+%{_pkgconfigdir}/aws-cpp-sdk-inspector-scan.pc
 %{_pkgconfigdir}/aws-cpp-sdk-inspector2.pc
+%{_pkgconfigdir}/aws-cpp-sdk-interconnect.pc
 %{_pkgconfigdir}/aws-cpp-sdk-internetmonitor.pc
 %{_pkgconfigdir}/aws-cpp-sdk-invoicing.pc
+%{_pkgconfigdir}/aws-cpp-sdk-iot.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iot-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iot-jobs-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iot-managed-integrations.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iot.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iot1click-devices.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iot1click-projects.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iotanalytics.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotdeviceadvisor.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iotevents-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotevents.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iotfleethub.pc
+%{_pkgconfigdir}/aws-cpp-sdk-iotevents-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotfleetwise.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotsecuretunneling.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotsitewise.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotthingsgraph.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iottwinmaker.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotwireless.pc
-%{_pkgconfigdir}/aws-cpp-sdk-ivs-realtime.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ivs.pc
+%{_pkgconfigdir}/aws-cpp-sdk-ivs-realtime.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ivschat.pc
 %{_pkgconfigdir}/aws-cpp-sdk-kafka.pc
 %{_pkgconfigdir}/aws-cpp-sdk-kafkaconnect.pc
-%{_pkgconfigdir}/aws-cpp-sdk-kendra-ranking.pc
 %{_pkgconfigdir}/aws-cpp-sdk-kendra.pc
+%{_pkgconfigdir}/aws-cpp-sdk-kendra-ranking.pc
 %{_pkgconfigdir}/aws-cpp-sdk-keyspaces.pc
+%{_pkgconfigdir}/aws-cpp-sdk-keyspacesstreams.pc
 %{_pkgconfigdir}/aws-cpp-sdk-kinesis-video-archived-media.pc
 %{_pkgconfigdir}/aws-cpp-sdk-kinesis-video-media.pc
 %{_pkgconfigdir}/aws-cpp-sdk-kinesis-video-signaling.pc
@@ -1607,39 +1650,38 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-lakeformation.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lambda.pc
 %{_pkgconfigdir}/aws-cpp-sdk-launch-wizard.pc
-%{_pkgconfigdir}/aws-cpp-sdk-lex-models.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lex.pc
+%{_pkgconfigdir}/aws-cpp-sdk-lex-models.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lexv2-models.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lexv2-runtime.pc
+%{_pkgconfigdir}/aws-cpp-sdk-license-manager.pc
 %{_pkgconfigdir}/aws-cpp-sdk-license-manager-linux-subscriptions.pc
 %{_pkgconfigdir}/aws-cpp-sdk-license-manager-user-subscriptions.pc
-%{_pkgconfigdir}/aws-cpp-sdk-license-manager.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lightsail.pc
 %{_pkgconfigdir}/aws-cpp-sdk-location.pc
 %{_pkgconfigdir}/aws-cpp-sdk-logs.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lookoutequipment.pc
-%{_pkgconfigdir}/aws-cpp-sdk-lookoutmetrics.pc
-%{_pkgconfigdir}/aws-cpp-sdk-lookoutvision.pc
 %{_pkgconfigdir}/aws-cpp-sdk-m2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-machinelearning.pc
 %{_pkgconfigdir}/aws-cpp-sdk-macie2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mailmanager.pc
-%{_pkgconfigdir}/aws-cpp-sdk-managedblockchain-query.pc
 %{_pkgconfigdir}/aws-cpp-sdk-managedblockchain.pc
+%{_pkgconfigdir}/aws-cpp-sdk-managedblockchain-query.pc
 %{_pkgconfigdir}/aws-cpp-sdk-marketplace-agreement.pc
 %{_pkgconfigdir}/aws-cpp-sdk-marketplace-catalog.pc
 %{_pkgconfigdir}/aws-cpp-sdk-marketplace-deployment.pc
+%{_pkgconfigdir}/aws-cpp-sdk-marketplace-discovery.pc
 %{_pkgconfigdir}/aws-cpp-sdk-marketplace-entitlement.pc
 %{_pkgconfigdir}/aws-cpp-sdk-marketplace-reporting.pc
 %{_pkgconfigdir}/aws-cpp-sdk-marketplacecommerceanalytics.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mediaconnect.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mediaconvert.pc
 %{_pkgconfigdir}/aws-cpp-sdk-medialive.pc
-%{_pkgconfigdir}/aws-cpp-sdk-mediapackage-vod.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mediapackage.pc
+%{_pkgconfigdir}/aws-cpp-sdk-mediapackage-vod.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mediapackagev2.pc
-%{_pkgconfigdir}/aws-cpp-sdk-mediastore-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mediastore.pc
+%{_pkgconfigdir}/aws-cpp-sdk-mediastore-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mediatailor.pc
 %{_pkgconfigdir}/aws-cpp-sdk-medical-imaging.pc
 %{_pkgconfigdir}/aws-cpp-sdk-memorydb.pc
@@ -1650,11 +1692,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-migrationhuborchestrator.pc
 %{_pkgconfigdir}/aws-cpp-sdk-migrationhubstrategy.pc
 %{_pkgconfigdir}/aws-cpp-sdk-monitoring.pc
+%{_pkgconfigdir}/aws-cpp-sdk-mpa.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mq.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mturk-requester.pc
 %{_pkgconfigdir}/aws-cpp-sdk-mwaa.pc
-%{_pkgconfigdir}/aws-cpp-sdk-neptune-graph.pc
+%{_pkgconfigdir}/aws-cpp-sdk-mwaa-serverless.pc
 %{_pkgconfigdir}/aws-cpp-sdk-neptune.pc
+%{_pkgconfigdir}/aws-cpp-sdk-neptune-graph.pc
 %{_pkgconfigdir}/aws-cpp-sdk-neptunedata.pc
 %{_pkgconfigdir}/aws-cpp-sdk-network-firewall.pc
 %{_pkgconfigdir}/aws-cpp-sdk-networkflowmonitor.pc
@@ -1662,30 +1706,33 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-networkmonitor.pc
 %{_pkgconfigdir}/aws-cpp-sdk-notifications.pc
 %{_pkgconfigdir}/aws-cpp-sdk-notificationscontacts.pc
+%{_pkgconfigdir}/aws-cpp-sdk-nova-act.pc
 %{_pkgconfigdir}/aws-cpp-sdk-oam.pc
 %{_pkgconfigdir}/aws-cpp-sdk-observabilityadmin.pc
+%{_pkgconfigdir}/aws-cpp-sdk-odb.pc
 %{_pkgconfigdir}/aws-cpp-sdk-omics.pc
 %{_pkgconfigdir}/aws-cpp-sdk-opensearch.pc
 %{_pkgconfigdir}/aws-cpp-sdk-opensearchserverless.pc
-%{_pkgconfigdir}/aws-cpp-sdk-opsworks.pc
-%{_pkgconfigdir}/aws-cpp-sdk-opsworkscm.pc
 %{_pkgconfigdir}/aws-cpp-sdk-organizations.pc
 %{_pkgconfigdir}/aws-cpp-sdk-osis.pc
 %{_pkgconfigdir}/aws-cpp-sdk-outposts.pc
 %{_pkgconfigdir}/aws-cpp-sdk-panorama.pc
+%{_pkgconfigdir}/aws-cpp-sdk-partnercentral-account.pc
+%{_pkgconfigdir}/aws-cpp-sdk-partnercentral-benefits.pc
+%{_pkgconfigdir}/aws-cpp-sdk-partnercentral-channel.pc
 %{_pkgconfigdir}/aws-cpp-sdk-partnercentral-selling.pc
-%{_pkgconfigdir}/aws-cpp-sdk-payment-cryptography-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-payment-cryptography.pc
+%{_pkgconfigdir}/aws-cpp-sdk-payment-cryptography-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pca-connector-ad.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pca-connector-scep.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pcs.pc
+%{_pkgconfigdir}/aws-cpp-sdk-personalize.pc
 %{_pkgconfigdir}/aws-cpp-sdk-personalize-events.pc
 %{_pkgconfigdir}/aws-cpp-sdk-personalize-runtime.pc
-%{_pkgconfigdir}/aws-cpp-sdk-personalize.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pi.pc
+%{_pkgconfigdir}/aws-cpp-sdk-pinpoint.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pinpoint-email.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pinpoint-sms-voice-v2.pc
-%{_pkgconfigdir}/aws-cpp-sdk-pinpoint.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pipes.pc
 %{_pkgconfigdir}/aws-cpp-sdk-polly.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pricing.pc
@@ -1693,52 +1740,55 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-qapps.pc
 %{_pkgconfigdir}/aws-cpp-sdk-qbusiness.pc
 %{_pkgconfigdir}/aws-cpp-sdk-qconnect.pc
-%{_pkgconfigdir}/aws-cpp-sdk-qldb-session.pc
-%{_pkgconfigdir}/aws-cpp-sdk-qldb.pc
 %{_pkgconfigdir}/aws-cpp-sdk-queues.pc
 %{_pkgconfigdir}/aws-cpp-sdk-quicksight.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ram.pc
 %{_pkgconfigdir}/aws-cpp-sdk-rbin.pc
-%{_pkgconfigdir}/aws-cpp-sdk-rds-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-rds.pc
+%{_pkgconfigdir}/aws-cpp-sdk-rds-data.pc
+%{_pkgconfigdir}/aws-cpp-sdk-redshift.pc
 %{_pkgconfigdir}/aws-cpp-sdk-redshift-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-redshift-serverless.pc
-%{_pkgconfigdir}/aws-cpp-sdk-redshift.pc
 %{_pkgconfigdir}/aws-cpp-sdk-rekognition.pc
 %{_pkgconfigdir}/aws-cpp-sdk-repostspace.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resiliencehub.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resource-explorer-2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resource-groups.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resourcegroupstaggingapi.pc
-%{_pkgconfigdir}/aws-cpp-sdk-robomaker.pc
 %{_pkgconfigdir}/aws-cpp-sdk-rolesanywhere.pc
+%{_pkgconfigdir}/aws-cpp-sdk-route53.pc
 %{_pkgconfigdir}/aws-cpp-sdk-route53-recovery-cluster.pc
 %{_pkgconfigdir}/aws-cpp-sdk-route53-recovery-control-config.pc
 %{_pkgconfigdir}/aws-cpp-sdk-route53-recovery-readiness.pc
-%{_pkgconfigdir}/aws-cpp-sdk-route53.pc
 %{_pkgconfigdir}/aws-cpp-sdk-route53domains.pc
+%{_pkgconfigdir}/aws-cpp-sdk-route53globalresolver.pc
 %{_pkgconfigdir}/aws-cpp-sdk-route53profiles.pc
 %{_pkgconfigdir}/aws-cpp-sdk-route53resolver.pc
+%{_pkgconfigdir}/aws-cpp-sdk-rtbfabric.pc
 %{_pkgconfigdir}/aws-cpp-sdk-rum.pc
+%{_pkgconfigdir}/aws-cpp-sdk-s3.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3-crt.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3-encryption.pc
-%{_pkgconfigdir}/aws-cpp-sdk-s3.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3control.pc
+%{_pkgconfigdir}/aws-cpp-sdk-s3files.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3outposts.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3tables.pc
+%{_pkgconfigdir}/aws-cpp-sdk-s3vectors.pc
+%{_pkgconfigdir}/aws-cpp-sdk-sagemaker.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-a2i-runtime.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-edge.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-featurestore-runtime.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-geospatial.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-metrics.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-runtime.pc
-%{_pkgconfigdir}/aws-cpp-sdk-sagemaker.pc
+%{_pkgconfigdir}/aws-cpp-sdk-sagemaker-runtime-http2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-savingsplans.pc
 %{_pkgconfigdir}/aws-cpp-sdk-scheduler.pc
 %{_pkgconfigdir}/aws-cpp-sdk-schemas.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sdb.pc
 %{_pkgconfigdir}/aws-cpp-sdk-secretsmanager.pc
 %{_pkgconfigdir}/aws-cpp-sdk-security-ir.pc
+%{_pkgconfigdir}/aws-cpp-sdk-securityagent.pc
 %{_pkgconfigdir}/aws-cpp-sdk-securityhub.pc
 %{_pkgconfigdir}/aws-cpp-sdk-securitylake.pc
 %{_pkgconfigdir}/aws-cpp-sdk-serverlessrepo.pc
@@ -1749,29 +1799,32 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-sesv2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-shield.pc
 %{_pkgconfigdir}/aws-cpp-sdk-signer.pc
+%{_pkgconfigdir}/aws-cpp-sdk-signer-data.pc
+%{_pkgconfigdir}/aws-cpp-sdk-signin.pc
+%{_pkgconfigdir}/aws-cpp-sdk-simpledbv2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-simspaceweaver.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sms-voice.pc
-%{_pkgconfigdir}/aws-cpp-sdk-sms.pc
 %{_pkgconfigdir}/aws-cpp-sdk-snow-device-management.pc
 %{_pkgconfigdir}/aws-cpp-sdk-snowball.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sns.pc
 %{_pkgconfigdir}/aws-cpp-sdk-socialmessaging.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sqs.pc
+%{_pkgconfigdir}/aws-cpp-sdk-ssm.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ssm-contacts.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ssm-guiconnect.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ssm-incidents.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ssm-quicksetup.pc
 %{_pkgconfigdir}/aws-cpp-sdk-ssm-sap.pc
-%{_pkgconfigdir}/aws-cpp-sdk-ssm.pc
+%{_pkgconfigdir}/aws-cpp-sdk-sso.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sso-admin.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sso-oidc.pc
-%{_pkgconfigdir}/aws-cpp-sdk-sso.pc
 %{_pkgconfigdir}/aws-cpp-sdk-states.pc
 %{_pkgconfigdir}/aws-cpp-sdk-storagegateway.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sts.pc
 %{_pkgconfigdir}/aws-cpp-sdk-supplychain.pc
-%{_pkgconfigdir}/aws-cpp-sdk-support-app.pc
 %{_pkgconfigdir}/aws-cpp-sdk-support.pc
+%{_pkgconfigdir}/aws-cpp-sdk-support-app.pc
+%{_pkgconfigdir}/aws-cpp-sdk-sustainability.pc
 %{_pkgconfigdir}/aws-cpp-sdk-swf.pc
 %{_pkgconfigdir}/aws-cpp-sdk-synthetics.pc
 %{_pkgconfigdir}/aws-cpp-sdk-taxsettings.pc
@@ -1786,19 +1839,21 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-transfer.pc
 %{_pkgconfigdir}/aws-cpp-sdk-translate.pc
 %{_pkgconfigdir}/aws-cpp-sdk-trustedadvisor.pc
+%{_pkgconfigdir}/aws-cpp-sdk-uxc.pc
 %{_pkgconfigdir}/aws-cpp-sdk-verifiedpermissions.pc
 %{_pkgconfigdir}/aws-cpp-sdk-voice-id.pc
 %{_pkgconfigdir}/aws-cpp-sdk-vpc-lattice.pc
-%{_pkgconfigdir}/aws-cpp-sdk-waf-regional.pc
 %{_pkgconfigdir}/aws-cpp-sdk-waf.pc
+%{_pkgconfigdir}/aws-cpp-sdk-waf-regional.pc
 %{_pkgconfigdir}/aws-cpp-sdk-wafv2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-wellarchitected.pc
+%{_pkgconfigdir}/aws-cpp-sdk-wickr.pc
 %{_pkgconfigdir}/aws-cpp-sdk-wisdom.pc
 %{_pkgconfigdir}/aws-cpp-sdk-workdocs.pc
-%{_pkgconfigdir}/aws-cpp-sdk-worklink.pc
 %{_pkgconfigdir}/aws-cpp-sdk-workmail.pc
 %{_pkgconfigdir}/aws-cpp-sdk-workmailmessageflow.pc
+%{_pkgconfigdir}/aws-cpp-sdk-workspaces.pc
+%{_pkgconfigdir}/aws-cpp-sdk-workspaces-instances.pc
 %{_pkgconfigdir}/aws-cpp-sdk-workspaces-thin-client.pc
 %{_pkgconfigdir}/aws-cpp-sdk-workspaces-web.pc
-%{_pkgconfigdir}/aws-cpp-sdk-workspaces.pc
 %{_pkgconfigdir}/aws-cpp-sdk-xray.pc
