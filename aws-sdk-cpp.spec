@@ -5,13 +5,13 @@
 Summary:	AWS SDK for C++
 Summary(pl.UTF-8):	Biblioteki AWS SDK dla C++
 Name:		aws-sdk-cpp
-Version:	1.11.808
+Version:	1.11.906
 Release:	1
 License:	Apache v2.0
 Group:		Libraries
 #Source0Download: https://github.com/aws/aws-sdk-cpp/tags
 Source0:	https://github.com/aws/aws-sdk-cpp/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	ab447c5d4d51aa4b8bd15b7ecd515428
+# Source0-md5:	e54a4bc15d897b7ee3b0e7db3b1702a3
 URL:		https://github.com/aws/aws-sdk-cpp
 BuildRequires:	aws-c-auth-devel
 BuildRequires:	aws-c-cal-devel
@@ -120,8 +120,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-access-management.so
 %{_libdir}/libaws-cpp-sdk-accessanalyzer.so
 %{_libdir}/libaws-cpp-sdk-account.so
+%{_libdir}/libaws-cpp-sdk-account-access.so
 %{_libdir}/libaws-cpp-sdk-acm.so
 %{_libdir}/libaws-cpp-sdk-acm-pca.so
+%{_libdir}/libaws-cpp-sdk-agent-registry.so
+%{_libdir}/libaws-cpp-sdk-agent-registry-control.so
 %{_libdir}/libaws-cpp-sdk-aiops.so
 %{_libdir}/libaws-cpp-sdk-amp.so
 %{_libdir}/libaws-cpp-sdk-amplify.so
@@ -194,6 +197,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-cloudsearchdomain.so
 %{_libdir}/libaws-cpp-sdk-cloudtrail-data.so
 %{_libdir}/libaws-cpp-sdk-cloudtrail.so
+%{_libdir}/libaws-cpp-sdk-cloudwatchomni.so
 %{_libdir}/libaws-cpp-sdk-codeartifact.so
 %{_libdir}/libaws-cpp-sdk-codebuild.so
 %{_libdir}/libaws-cpp-sdk-codecatalyst.so
@@ -268,9 +272,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-email.so
 %{_libdir}/libaws-cpp-sdk-emr-containers.so
 %{_libdir}/libaws-cpp-sdk-emr-serverless.so
+%{_libdir}/libaws-cpp-sdk-endusermessaging.so
 %{_libdir}/libaws-cpp-sdk-entityresolution.so
 %{_libdir}/libaws-cpp-sdk-es.so
 %{_libdir}/libaws-cpp-sdk-eventbridge.so
+%{_libdir}/libaws-cpp-sdk-eventbridgev2.so
 %{_libdir}/libaws-cpp-sdk-events.so
 %{_libdir}/libaws-cpp-sdk-evs.so
 %{_libdir}/libaws-cpp-sdk-finspace.so
@@ -299,6 +305,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-health.so
 %{_libdir}/libaws-cpp-sdk-healthlake.so
 %{_libdir}/libaws-cpp-sdk-iam.so
+%{_libdir}/libaws-cpp-sdk-iam-toolbox.so
 %{_libdir}/libaws-cpp-sdk-identity-management.so
 %{_libdir}/libaws-cpp-sdk-identitystore.so
 %{_libdir}/libaws-cpp-sdk-imagebuilder.so
@@ -314,8 +321,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-iot-jobs-data.so
 %{_libdir}/libaws-cpp-sdk-iot-managed-integrations.so
 %{_libdir}/libaws-cpp-sdk-iotdeviceadvisor.so
-%{_libdir}/libaws-cpp-sdk-iotevents-data.so
-%{_libdir}/libaws-cpp-sdk-iotevents.so
 %{_libdir}/libaws-cpp-sdk-iotfleetwise.so
 %{_libdir}/libaws-cpp-sdk-iotsecuretunneling.so
 %{_libdir}/libaws-cpp-sdk-iotsitewise.so
@@ -342,6 +347,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-kms.so
 %{_libdir}/libaws-cpp-sdk-lakeformation.so
 %{_libdir}/libaws-cpp-sdk-lambda.so
+%{_libdir}/libaws-cpp-sdk-lambda-core.so
+%{_libdir}/libaws-cpp-sdk-lambda-microvms.so
+%{_libdir}/libaws-cpp-sdk-lambda-web.so
 %{_libdir}/libaws-cpp-sdk-launch-wizard.so
 %{_libdir}/libaws-cpp-sdk-lex.so
 %{_libdir}/libaws-cpp-sdk-lex-models.so
@@ -394,6 +402,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-neptune-graph.so
 %{_libdir}/libaws-cpp-sdk-neptunedata.so
 %{_libdir}/libaws-cpp-sdk-network-firewall.so
+%{_libdir}/libaws-cpp-sdk-network-security-manager.so
 %{_libdir}/libaws-cpp-sdk-networkflowmonitor.so
 %{_libdir}/libaws-cpp-sdk-networkmanager.so
 %{_libdir}/libaws-cpp-sdk-networkmonitor.so
@@ -409,10 +418,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-organizations.so
 %{_libdir}/libaws-cpp-sdk-osis.so
 %{_libdir}/libaws-cpp-sdk-outposts.so
-%{_libdir}/libaws-cpp-sdk-panorama.so
 %{_libdir}/libaws-cpp-sdk-partnercentral-account.so
 %{_libdir}/libaws-cpp-sdk-partnercentral-benefits.so
 %{_libdir}/libaws-cpp-sdk-partnercentral-channel.so
+%{_libdir}/libaws-cpp-sdk-partnercentral-revenue-measurement.so
 %{_libdir}/libaws-cpp-sdk-partnercentral-selling.so
 %{_libdir}/libaws-cpp-sdk-payment-cryptography.so
 %{_libdir}/libaws-cpp-sdk-payment-cryptography-data.so
@@ -429,6 +438,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-pipes.so
 %{_libdir}/libaws-cpp-sdk-polly.so
 %{_libdir}/libaws-cpp-sdk-pricing.so
+%{_libdir}/libaws-cpp-sdk-pricing-plan-manager.so
 %{_libdir}/libaws-cpp-sdk-proton.so
 %{_libdir}/libaws-cpp-sdk-qapps.so
 %{_libdir}/libaws-cpp-sdk-qbusiness.so
@@ -445,6 +455,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-rekognition.so
 %{_libdir}/libaws-cpp-sdk-repostspace.so
 %{_libdir}/libaws-cpp-sdk-resiliencehub.so
+%{_libdir}/libaws-cpp-sdk-resiliencehubv2.so
 %{_libdir}/libaws-cpp-sdk-resource-explorer-2.so
 %{_libdir}/libaws-cpp-sdk-resource-groups.so
 %{_libdir}/libaws-cpp-sdk-resourcegroupstaggingapi.so
@@ -462,6 +473,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-s3.so
 %{_libdir}/libaws-cpp-sdk-s3-crt.so
 %{_libdir}/libaws-cpp-sdk-s3-encryption.so
+%{_libdir}/libaws-cpp-sdk-s3-transfer.so
 %{_libdir}/libaws-cpp-sdk-s3control.so
 %{_libdir}/libaws-cpp-sdk-s3files.so
 %{_libdir}/libaws-cpp-sdk-s3outposts.so
@@ -475,6 +487,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-sagemaker-metrics.so
 %{_libdir}/libaws-cpp-sdk-sagemaker-runtime.so
 %{_libdir}/libaws-cpp-sdk-sagemaker-runtime-http2.so
+%{_libdir}/libaws-cpp-sdk-sagemakerjobruntime.so
 %{_libdir}/libaws-cpp-sdk-savingsplans.so
 %{_libdir}/libaws-cpp-sdk-scheduler.so
 %{_libdir}/libaws-cpp-sdk-schemas.so
@@ -495,7 +508,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-signer-data.so
 %{_libdir}/libaws-cpp-sdk-signin.so
 %{_libdir}/libaws-cpp-sdk-simpledbv2.so
-%{_libdir}/libaws-cpp-sdk-simspaceweaver.so
 %{_libdir}/libaws-cpp-sdk-sms-voice.so
 %{_libdir}/libaws-cpp-sdk-snow-device-management.so
 %{_libdir}/libaws-cpp-sdk-snowball.so
@@ -517,6 +529,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/libaws-cpp-sdk-supplychain.so
 %{_libdir}/libaws-cpp-sdk-support.so
 %{_libdir}/libaws-cpp-sdk-support-app.so
+%{_libdir}/libaws-cpp-sdk-supportauthz.so
 %{_libdir}/libaws-cpp-sdk-sustainability.so
 %{_libdir}/libaws-cpp-sdk-swf.so
 %{_libdir}/libaws-cpp-sdk-synthetics.so
@@ -554,11 +567,14 @@ rm -rf $RPM_BUILD_ROOT
 %files devel
 %defattr(644,root,root,755)
 %{_includedir}/aws/AWSMigrationHub
+%{_includedir}/aws/account-access
 %{_includedir}/aws/access-management
 %{_includedir}/aws/accessanalyzer
 %{_includedir}/aws/account
 %{_includedir}/aws/acm-pca
 %{_includedir}/aws/acm
+%{_includedir}/aws/agent-registry
+%{_includedir}/aws/agent-registry-control
 %{_includedir}/aws/aiops
 %{_includedir}/aws/amp
 %{_includedir}/aws/amplify
@@ -631,6 +647,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/cloudsearchdomain
 %{_includedir}/aws/cloudtrail-data
 %{_includedir}/aws/cloudtrail
+%{_includedir}/aws/cloudwatchomni
 %{_includedir}/aws/codeartifact
 %{_includedir}/aws/codebuild
 %{_includedir}/aws/codecatalyst
@@ -705,9 +722,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/email
 %{_includedir}/aws/emr-containers
 %{_includedir}/aws/emr-serverless
+%{_includedir}/aws/endusermessaging
 %{_includedir}/aws/entityresolution
 %{_includedir}/aws/es
 %{_includedir}/aws/eventbridge
+%{_includedir}/aws/eventbridgev2
 %{_includedir}/aws/events
 %{_includedir}/aws/evs
 %{_includedir}/aws/finspace
@@ -736,6 +755,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/health
 %{_includedir}/aws/healthlake
 %{_includedir}/aws/iam
+%{_includedir}/aws/iam-toolbox
 %{_includedir}/aws/identity-management
 %{_includedir}/aws/identitystore
 %{_includedir}/aws/imagebuilder
@@ -751,8 +771,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/iot-jobs-data
 %{_includedir}/aws/iot-managed-integrations
 %{_includedir}/aws/iotdeviceadvisor
-%{_includedir}/aws/iotevents-data
-%{_includedir}/aws/iotevents
 %{_includedir}/aws/iotfleetwise
 %{_includedir}/aws/iotsecuretunneling
 %{_includedir}/aws/iotsitewise
@@ -779,6 +797,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/kms
 %{_includedir}/aws/lakeformation
 %{_includedir}/aws/lambda
+%{_includedir}/aws/lambda-core
+%{_includedir}/aws/lambda-microvms
+%{_includedir}/aws/lambda-web
 %{_includedir}/aws/launch-wizard
 %{_includedir}/aws/lex
 %{_includedir}/aws/lex-models
@@ -831,6 +852,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/neptune-graph
 %{_includedir}/aws/neptunedata
 %{_includedir}/aws/network-firewall
+%{_includedir}/aws/network-security-manager
 %{_includedir}/aws/networkflowmonitor
 %{_includedir}/aws/networkmanager
 %{_includedir}/aws/networkmonitor
@@ -846,10 +868,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/organizations
 %{_includedir}/aws/osis
 %{_includedir}/aws/outposts
-%{_includedir}/aws/panorama
 %{_includedir}/aws/partnercentral-account
 %{_includedir}/aws/partnercentral-benefits
 %{_includedir}/aws/partnercentral-channel
+%{_includedir}/aws/partnercentral-revenue-measurement
 %{_includedir}/aws/partnercentral-selling
 %{_includedir}/aws/payment-cryptography
 %{_includedir}/aws/payment-cryptography-data
@@ -866,6 +888,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/pipes
 %{_includedir}/aws/polly
 %{_includedir}/aws/pricing
+%{_includedir}/aws/pricing-plan-manager
 %{_includedir}/aws/proton
 %{_includedir}/aws/qapps
 %{_includedir}/aws/qbusiness
@@ -882,6 +905,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/rekognition
 %{_includedir}/aws/repostspace
 %{_includedir}/aws/resiliencehub
+%{_includedir}/aws/resiliencehubv2
 %{_includedir}/aws/resource-explorer-2
 %{_includedir}/aws/resource-groups
 %{_includedir}/aws/resourcegroupstaggingapi
@@ -899,6 +923,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/s3
 %{_includedir}/aws/s3-crt
 %{_includedir}/aws/s3-encryption
+%{_includedir}/aws/s3-transfer
 %{_includedir}/aws/s3control
 %{_includedir}/aws/s3files
 %{_includedir}/aws/s3outposts
@@ -912,6 +937,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/sagemaker-metrics
 %{_includedir}/aws/sagemaker-runtime
 %{_includedir}/aws/sagemaker-runtime-http2
+%{_includedir}/aws/sagemakerjobruntime
 %{_includedir}/aws/savingsplans
 %{_includedir}/aws/scheduler
 %{_includedir}/aws/schemas
@@ -932,7 +958,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/signer-data
 %{_includedir}/aws/signin
 %{_includedir}/aws/simpledbv2
-%{_includedir}/aws/simspaceweaver
 %{_includedir}/aws/sms-voice
 %{_includedir}/aws/snow-device-management
 %{_includedir}/aws/snowball
@@ -954,6 +979,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/aws/supplychain
 %{_includedir}/aws/support
 %{_includedir}/aws/support-app
+%{_includedir}/aws/supportauthz
 %{_includedir}/aws/sustainability
 %{_includedir}/aws/swf
 %{_includedir}/aws/synthetics
@@ -993,8 +1019,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-access-management
 %{_libdir}/cmake/aws-cpp-sdk-accessanalyzer
 %{_libdir}/cmake/aws-cpp-sdk-account
+%{_libdir}/cmake/aws-cpp-sdk-account-access
 %{_libdir}/cmake/aws-cpp-sdk-acm
 %{_libdir}/cmake/aws-cpp-sdk-acm-pca
+%{_libdir}/cmake/aws-cpp-sdk-agent-registry
+%{_libdir}/cmake/aws-cpp-sdk-agent-registry-control
 %{_libdir}/cmake/aws-cpp-sdk-aiops
 %{_libdir}/cmake/aws-cpp-sdk-amp
 %{_libdir}/cmake/aws-cpp-sdk-amplify
@@ -1067,6 +1096,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-cloudsearchdomain
 %{_libdir}/cmake/aws-cpp-sdk-cloudtrail
 %{_libdir}/cmake/aws-cpp-sdk-cloudtrail-data
+%{_libdir}/cmake/aws-cpp-sdk-cloudwatchomni
 %{_libdir}/cmake/aws-cpp-sdk-codeartifact
 %{_libdir}/cmake/aws-cpp-sdk-codebuild
 %{_libdir}/cmake/aws-cpp-sdk-codecatalyst
@@ -1141,9 +1171,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-email
 %{_libdir}/cmake/aws-cpp-sdk-emr-containers
 %{_libdir}/cmake/aws-cpp-sdk-emr-serverless
+%{_libdir}/cmake/aws-cpp-sdk-endusermessaging
 %{_libdir}/cmake/aws-cpp-sdk-entityresolution
 %{_libdir}/cmake/aws-cpp-sdk-es
 %{_libdir}/cmake/aws-cpp-sdk-eventbridge
+%{_libdir}/cmake/aws-cpp-sdk-eventbridgev2
 %{_libdir}/cmake/aws-cpp-sdk-events
 %{_libdir}/cmake/aws-cpp-sdk-evs
 %{_libdir}/cmake/aws-cpp-sdk-finspace
@@ -1172,6 +1204,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-health
 %{_libdir}/cmake/aws-cpp-sdk-healthlake
 %{_libdir}/cmake/aws-cpp-sdk-iam
+%{_libdir}/cmake/aws-cpp-sdk-iam-toolbox
 %{_libdir}/cmake/aws-cpp-sdk-identity-management
 %{_libdir}/cmake/aws-cpp-sdk-identitystore
 %{_libdir}/cmake/aws-cpp-sdk-imagebuilder
@@ -1187,8 +1220,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-iot-jobs-data
 %{_libdir}/cmake/aws-cpp-sdk-iot-managed-integrations
 %{_libdir}/cmake/aws-cpp-sdk-iotdeviceadvisor
-%{_libdir}/cmake/aws-cpp-sdk-iotevents
-%{_libdir}/cmake/aws-cpp-sdk-iotevents-data
 %{_libdir}/cmake/aws-cpp-sdk-iotfleetwise
 %{_libdir}/cmake/aws-cpp-sdk-iotsecuretunneling
 %{_libdir}/cmake/aws-cpp-sdk-iotsitewise
@@ -1215,6 +1246,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-kms
 %{_libdir}/cmake/aws-cpp-sdk-lakeformation
 %{_libdir}/cmake/aws-cpp-sdk-lambda
+%{_libdir}/cmake/aws-cpp-sdk-lambda-core
+%{_libdir}/cmake/aws-cpp-sdk-lambda-microvms
+%{_libdir}/cmake/aws-cpp-sdk-lambda-web
 %{_libdir}/cmake/aws-cpp-sdk-launch-wizard
 %{_libdir}/cmake/aws-cpp-sdk-lex
 %{_libdir}/cmake/aws-cpp-sdk-lex-models
@@ -1267,6 +1301,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-neptune-graph
 %{_libdir}/cmake/aws-cpp-sdk-neptunedata
 %{_libdir}/cmake/aws-cpp-sdk-network-firewall
+%{_libdir}/cmake/aws-cpp-sdk-network-security-manager
 %{_libdir}/cmake/aws-cpp-sdk-networkflowmonitor
 %{_libdir}/cmake/aws-cpp-sdk-networkmanager
 %{_libdir}/cmake/aws-cpp-sdk-networkmonitor
@@ -1282,10 +1317,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-organizations
 %{_libdir}/cmake/aws-cpp-sdk-osis
 %{_libdir}/cmake/aws-cpp-sdk-outposts
-%{_libdir}/cmake/aws-cpp-sdk-panorama
 %{_libdir}/cmake/aws-cpp-sdk-partnercentral-account
 %{_libdir}/cmake/aws-cpp-sdk-partnercentral-benefits
 %{_libdir}/cmake/aws-cpp-sdk-partnercentral-channel
+%{_libdir}/cmake/aws-cpp-sdk-partnercentral-revenue-measurement
 %{_libdir}/cmake/aws-cpp-sdk-partnercentral-selling
 %{_libdir}/cmake/aws-cpp-sdk-payment-cryptography
 %{_libdir}/cmake/aws-cpp-sdk-payment-cryptography-data
@@ -1302,6 +1337,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-pipes
 %{_libdir}/cmake/aws-cpp-sdk-polly
 %{_libdir}/cmake/aws-cpp-sdk-pricing
+%{_libdir}/cmake/aws-cpp-sdk-pricing-plan-manager
 %{_libdir}/cmake/aws-cpp-sdk-proton
 %{_libdir}/cmake/aws-cpp-sdk-qapps
 %{_libdir}/cmake/aws-cpp-sdk-qbusiness
@@ -1318,6 +1354,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-rekognition
 %{_libdir}/cmake/aws-cpp-sdk-repostspace
 %{_libdir}/cmake/aws-cpp-sdk-resiliencehub
+%{_libdir}/cmake/aws-cpp-sdk-resiliencehubv2
 %{_libdir}/cmake/aws-cpp-sdk-resource-explorer-2
 %{_libdir}/cmake/aws-cpp-sdk-resource-groups
 %{_libdir}/cmake/aws-cpp-sdk-resourcegroupstaggingapi
@@ -1335,6 +1372,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-s3
 %{_libdir}/cmake/aws-cpp-sdk-s3-crt
 %{_libdir}/cmake/aws-cpp-sdk-s3-encryption
+%{_libdir}/cmake/aws-cpp-sdk-s3-transfer
 %{_libdir}/cmake/aws-cpp-sdk-s3control
 %{_libdir}/cmake/aws-cpp-sdk-s3files
 %{_libdir}/cmake/aws-cpp-sdk-s3outposts
@@ -1348,6 +1386,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-metrics
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-runtime
 %{_libdir}/cmake/aws-cpp-sdk-sagemaker-runtime-http2
+%{_libdir}/cmake/aws-cpp-sdk-sagemakerjobruntime
 %{_libdir}/cmake/aws-cpp-sdk-savingsplans
 %{_libdir}/cmake/aws-cpp-sdk-scheduler
 %{_libdir}/cmake/aws-cpp-sdk-schemas
@@ -1368,7 +1407,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-signer-data
 %{_libdir}/cmake/aws-cpp-sdk-signin
 %{_libdir}/cmake/aws-cpp-sdk-simpledbv2
-%{_libdir}/cmake/aws-cpp-sdk-simspaceweaver
 %{_libdir}/cmake/aws-cpp-sdk-sms-voice
 %{_libdir}/cmake/aws-cpp-sdk-snow-device-management
 %{_libdir}/cmake/aws-cpp-sdk-snowball
@@ -1388,8 +1426,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/cmake/aws-cpp-sdk-storagegateway
 %{_libdir}/cmake/aws-cpp-sdk-sts
 %{_libdir}/cmake/aws-cpp-sdk-supplychain
-%{_libdir}/cmake/aws-cpp-sdk-support-app
 %{_libdir}/cmake/aws-cpp-sdk-support
+%{_libdir}/cmake/aws-cpp-sdk-support-app
+%{_libdir}/cmake/aws-cpp-sdk-supportauthz
 %{_libdir}/cmake/aws-cpp-sdk-sustainability
 %{_libdir}/cmake/aws-cpp-sdk-swf
 %{_libdir}/cmake/aws-cpp-sdk-synthetics
@@ -1427,8 +1466,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-access-management.pc
 %{_pkgconfigdir}/aws-cpp-sdk-accessanalyzer.pc
 %{_pkgconfigdir}/aws-cpp-sdk-account.pc
+%{_pkgconfigdir}/aws-cpp-sdk-account-access.pc
 %{_pkgconfigdir}/aws-cpp-sdk-acm.pc
 %{_pkgconfigdir}/aws-cpp-sdk-acm-pca.pc
+%{_pkgconfigdir}/aws-cpp-sdk-agent-registry.pc
+%{_pkgconfigdir}/aws-cpp-sdk-agent-registry-control.pc
 %{_pkgconfigdir}/aws-cpp-sdk-aiops.pc
 %{_pkgconfigdir}/aws-cpp-sdk-amp.pc
 %{_pkgconfigdir}/aws-cpp-sdk-amplify.pc
@@ -1501,6 +1543,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-cloudsearchdomain.pc
 %{_pkgconfigdir}/aws-cpp-sdk-cloudtrail.pc
 %{_pkgconfigdir}/aws-cpp-sdk-cloudtrail-data.pc
+%{_pkgconfigdir}/aws-cpp-sdk-cloudwatchomni.pc
 %{_pkgconfigdir}/aws-cpp-sdk-codeartifact.pc
 %{_pkgconfigdir}/aws-cpp-sdk-codebuild.pc
 %{_pkgconfigdir}/aws-cpp-sdk-codecatalyst.pc
@@ -1575,9 +1618,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-email.pc
 %{_pkgconfigdir}/aws-cpp-sdk-emr-containers.pc
 %{_pkgconfigdir}/aws-cpp-sdk-emr-serverless.pc
+%{_pkgconfigdir}/aws-cpp-sdk-endusermessaging.pc
 %{_pkgconfigdir}/aws-cpp-sdk-entityresolution.pc
 %{_pkgconfigdir}/aws-cpp-sdk-es.pc
 %{_pkgconfigdir}/aws-cpp-sdk-eventbridge.pc
+%{_pkgconfigdir}/aws-cpp-sdk-eventbridgev2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-events.pc
 %{_pkgconfigdir}/aws-cpp-sdk-evs.pc
 %{_pkgconfigdir}/aws-cpp-sdk-finspace.pc
@@ -1606,6 +1651,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-health.pc
 %{_pkgconfigdir}/aws-cpp-sdk-healthlake.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iam.pc
+%{_pkgconfigdir}/aws-cpp-sdk-iam-toolbox.pc
 %{_pkgconfigdir}/aws-cpp-sdk-identity-management.pc
 %{_pkgconfigdir}/aws-cpp-sdk-identitystore.pc
 %{_pkgconfigdir}/aws-cpp-sdk-imagebuilder.pc
@@ -1621,8 +1667,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-iot-jobs-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iot-managed-integrations.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotdeviceadvisor.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iotevents.pc
-%{_pkgconfigdir}/aws-cpp-sdk-iotevents-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotfleetwise.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotsecuretunneling.pc
 %{_pkgconfigdir}/aws-cpp-sdk-iotsitewise.pc
@@ -1649,6 +1693,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-kms.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lakeformation.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lambda.pc
+%{_pkgconfigdir}/aws-cpp-sdk-lambda-core.pc
+%{_pkgconfigdir}/aws-cpp-sdk-lambda-microvms.pc
+%{_pkgconfigdir}/aws-cpp-sdk-lambda-web.pc
 %{_pkgconfigdir}/aws-cpp-sdk-launch-wizard.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lex.pc
 %{_pkgconfigdir}/aws-cpp-sdk-lex-models.pc
@@ -1701,6 +1748,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-neptune-graph.pc
 %{_pkgconfigdir}/aws-cpp-sdk-neptunedata.pc
 %{_pkgconfigdir}/aws-cpp-sdk-network-firewall.pc
+%{_pkgconfigdir}/aws-cpp-sdk-network-security-manager.pc
 %{_pkgconfigdir}/aws-cpp-sdk-networkflowmonitor.pc
 %{_pkgconfigdir}/aws-cpp-sdk-networkmanager.pc
 %{_pkgconfigdir}/aws-cpp-sdk-networkmonitor.pc
@@ -1716,10 +1764,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-organizations.pc
 %{_pkgconfigdir}/aws-cpp-sdk-osis.pc
 %{_pkgconfigdir}/aws-cpp-sdk-outposts.pc
-%{_pkgconfigdir}/aws-cpp-sdk-panorama.pc
 %{_pkgconfigdir}/aws-cpp-sdk-partnercentral-account.pc
 %{_pkgconfigdir}/aws-cpp-sdk-partnercentral-benefits.pc
 %{_pkgconfigdir}/aws-cpp-sdk-partnercentral-channel.pc
+%{_pkgconfigdir}/aws-cpp-sdk-partnercentral-revenue-measurement.pc
 %{_pkgconfigdir}/aws-cpp-sdk-partnercentral-selling.pc
 %{_pkgconfigdir}/aws-cpp-sdk-payment-cryptography.pc
 %{_pkgconfigdir}/aws-cpp-sdk-payment-cryptography-data.pc
@@ -1736,6 +1784,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-pipes.pc
 %{_pkgconfigdir}/aws-cpp-sdk-polly.pc
 %{_pkgconfigdir}/aws-cpp-sdk-pricing.pc
+%{_pkgconfigdir}/aws-cpp-sdk-pricing-plan-manager.pc
 %{_pkgconfigdir}/aws-cpp-sdk-proton.pc
 %{_pkgconfigdir}/aws-cpp-sdk-qapps.pc
 %{_pkgconfigdir}/aws-cpp-sdk-qbusiness.pc
@@ -1752,6 +1801,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-rekognition.pc
 %{_pkgconfigdir}/aws-cpp-sdk-repostspace.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resiliencehub.pc
+%{_pkgconfigdir}/aws-cpp-sdk-resiliencehubv2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resource-explorer-2.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resource-groups.pc
 %{_pkgconfigdir}/aws-cpp-sdk-resourcegroupstaggingapi.pc
@@ -1769,6 +1819,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-s3.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3-crt.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3-encryption.pc
+%{_pkgconfigdir}/aws-cpp-sdk-s3-transfer.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3control.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3files.pc
 %{_pkgconfigdir}/aws-cpp-sdk-s3outposts.pc
@@ -1782,6 +1833,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-metrics.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-runtime.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sagemaker-runtime-http2.pc
+%{_pkgconfigdir}/aws-cpp-sdk-sagemakerjobruntime.pc
 %{_pkgconfigdir}/aws-cpp-sdk-savingsplans.pc
 %{_pkgconfigdir}/aws-cpp-sdk-scheduler.pc
 %{_pkgconfigdir}/aws-cpp-sdk-schemas.pc
@@ -1802,7 +1854,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-signer-data.pc
 %{_pkgconfigdir}/aws-cpp-sdk-signin.pc
 %{_pkgconfigdir}/aws-cpp-sdk-simpledbv2.pc
-%{_pkgconfigdir}/aws-cpp-sdk-simspaceweaver.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sms-voice.pc
 %{_pkgconfigdir}/aws-cpp-sdk-snow-device-management.pc
 %{_pkgconfigdir}/aws-cpp-sdk-snowball.pc
@@ -1824,6 +1875,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_pkgconfigdir}/aws-cpp-sdk-supplychain.pc
 %{_pkgconfigdir}/aws-cpp-sdk-support.pc
 %{_pkgconfigdir}/aws-cpp-sdk-support-app.pc
+%{_pkgconfigdir}/aws-cpp-sdk-supportauthz.pc
 %{_pkgconfigdir}/aws-cpp-sdk-sustainability.pc
 %{_pkgconfigdir}/aws-cpp-sdk-swf.pc
 %{_pkgconfigdir}/aws-cpp-sdk-synthetics.pc
