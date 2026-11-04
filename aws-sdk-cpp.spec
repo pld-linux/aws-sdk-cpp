@@ -53,21 +53,21 @@ X, Linux i systemy przenośne).
 Summary:	Header files for AWS SDK C++ libraries
 Summary(pl.UTF-8):	Pliki nagłówkowe bibliotek AWS SDK C++
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	aws-c-auth-devel
-Requires:	aws-c-cal-devel
-Requires:	aws-c-common-devel
-Requires:	aws-c-compression-devel
-Requires:	aws-c-event-stream-devel
-Requires:	aws-c-http-devel
-Requires:	aws-c-io-devel
-Requires:	aws-c-mqtt-devel
-Requires:	aws-c-s3-devel
-Requires:	aws-c-sdkutils-devel
-Requires:	aws-checksums-devel
-Requires:	aws-crt-cpp-devel
-Requires:	curl-devel
-Requires:	libstdc++-devel >= 6:4.7
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	aws-c-auth-devel%{?_isa}
+Requires:	aws-c-cal-devel%{?_isa}
+Requires:	aws-c-common-devel%{?_isa}
+Requires:	aws-c-compression-devel%{?_isa}
+Requires:	aws-c-event-stream-devel%{?_isa}
+Requires:	aws-c-http-devel%{?_isa}
+Requires:	aws-c-io-devel%{?_isa}
+Requires:	aws-c-mqtt-devel%{?_isa}
+Requires:	aws-c-s3-devel%{?_isa}
+Requires:	aws-c-sdkutils-devel%{?_isa}
+Requires:	aws-checksums-devel%{?_isa}
+Requires:	aws-crt-cpp-devel%{?_isa}
+Requires:	curl-devel%{?_isa}
+Requires:	libstdc++-devel%{?_isa} >= 6:4.7
 
 %description devel
 Header files for AWS SDK C++ libraries.
