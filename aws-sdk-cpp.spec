@@ -6,7 +6,7 @@ Summary:	AWS SDK for C++
 Summary(pl.UTF-8):	Biblioteki AWS SDK dla C++
 Name:		aws-sdk-cpp
 Version:	1.11.906
-Release:	1
+Release:	2
 License:	Apache v2.0
 Group:		Libraries
 #Source0Download: https://github.com/aws/aws-sdk-cpp/tags
@@ -79,7 +79,11 @@ Pliki nagłówkowe bibliotek AWS SDK C++.
 %setup -q
 
 %build
+# use relative dirs for proper paths in AWSSDK cmake configs
 %cmake -B build \
+	-DCMAKE_INSTALL_BINDIR=bin \
+	-DCMAKE_INSTALL_INCLUDEDIR=include \
+	-DCMAKE_INSTALL_LIBDIR=%{_lib} \
 	%{!?with_tests:-DAUTORUN_UNIT_TESTS=OFF} \
 	-DBUILD_DEPS=OFF \
 	%{!?with_tests:-DENABLE_TESTING=OFF}
